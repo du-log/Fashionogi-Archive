@@ -73,7 +73,7 @@ export default function SearchBarComboBox() {
             className="w-full p-1 outline-1 outline-mabi-border-heavy bg-mabi-surface-muted" />
 
             {isOpen && (
-                <ul className="absolute z-10 w-full outline-1 outline-mabi-border mt-1 max-h-60 overflow-y-auto bg-mabi-surface">
+                <ul className="absolute z-10 w-full outline-1 outline-mabi-border mt-1 max-h-60 overflow-y-auto bg-mabi-surface scrollbar-track-mabi-border">
                     {userResults.length > 0 && (
                         <>
                             <p className="px-2 py-1 bg-mabi-surface-muted">Users</p>

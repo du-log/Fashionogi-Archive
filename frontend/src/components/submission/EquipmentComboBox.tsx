@@ -65,10 +65,10 @@ function EquipmentComboBox ( {slot, value, onSelect} : ComboBoxProps ) {
     return (
         <div className="relative w-full text-mabi-text">
             <input type="text" value={value} onChange={(e) => onSelect(slot, 'name', e.target.value)} placeholder="Item name..." 
-            className="w-full p-1 outline rounded bg-mabi-surface" />
+            className="w-full p-1 outline-1 outline-mabi-border-heavy rounded bg-mabi-surface" />
 
             {isOpen && results.length > 0 && (
-                <ul className="absolute z-10 w-full outline mt-1 max-h-60 overflow-y-auto" ref={menuRef}>
+                <ul className="absolute z-10 w-full outline-1 outline-mabi-border mt-1 max-h-60 overflow-y-auto bg-mabi-border" ref={menuRef}>
                     {results.map((item: Equipment) => (
                         <li key={item.id} 
                         onClick={() => {

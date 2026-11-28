@@ -74,23 +74,22 @@ export default function Notifications() {
 
     return (
         <div className="relative flex justify-center items-center text-mabi-text z-100 text-sm" ref={menuRef}>
-            {user && (
-                <div className="relative p-2 bg-mabi-surface hover:bg-mabi-surface-muted rounded-lg cursor-pointer" onClick={() => !listOpen ? fetchNotifs() : setOpen(false)}>
-                    <BellIcon size={20} />
-                    {user.notif_amt > 0 && !listOpen && (
-                        <div className="absolute top-0.5 right-0.5 rounded-full w-2.5 h-2.5 bg-mabi-gold"></div>
-                    )}
-                </div>
-            )}
+            <div className={`relative p-2 bg-mabi-surface hover:bg-mabi-surface-muted rounded-lg cursor-pointer ${!user ? 'opacity-0 pointer-events-none cursor-default' : ''}`} onClick={() => !listOpen ? fetchNotifs() : setOpen(false)}>
+                <BellIcon size={20} />
+                {user && user.notif_amt > 0 && !listOpen && (
+                    <div className="absolute top-0.5 right-0.5 rounded-full w-2.5 h-2.5 bg-mabi-gold"></div>
+                )}
+            </div>
             {user && listOpen && (
-                <div className="absolute top-10 left-0 z-10 w-65 h-fit outline-2 outline-[#000]/50 bg-mabi-surface-muted text-mabi-text-muted">
+                <div className="absolute top-10 left-0 z-10 w-65 h-fit flex flex-col outline-2 outline-[#000]/50 bg-mabi-surface-muted text-mabi-text-muted">
+                    <h1 className="text-lg p-1 bg-mabi-surface text-mabi-text">Notifications</h1>
                     {isLoading && (
                         <div className="p-2 w-full min-h-20 flex flex-col justify-center items-center">
                             <p>Loading...</p>
                         </div>
                     )}
                     {!isLoading && notifs.length > 0 && (
-                        <div className="w-full max-h-50 flex flex-col overflow-y-auto">
+                        <div className="w-full max-h-50 flex flex-col overflow-y-auto scrollbar-track-mabi-border">
                             {notifs.map((notif) => (
                                 <>
                                     {notif.type === 'submission_approved' && (
