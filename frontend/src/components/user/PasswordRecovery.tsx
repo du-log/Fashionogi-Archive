@@ -70,6 +70,8 @@ export default function PasswordRecovery() {
             })
             if (res.ok) {
                 setOnForm(true);
+            } else {
+                setMsg('Invalid email and/or recovery code.');
             }
         } catch (err) {
             console.error('Could not verify email', err);
@@ -127,16 +129,16 @@ export default function PasswordRecovery() {
             {!onPwForm && (
                 <div className="relative flex flex-col items-center px-20 py-10 outline outline-mabi-border bg-mabi-surface gap-10">
                     <h1 className="text-3xl">Verify Email</h1>
-                    <form onSubmit={verifyUser} className="flex flex-col items-center gap-5 text-md w-full">
+                    <form onSubmit={verifyUser} className="flex flex-col items-center gap-5 text-md w-95">
                         <div className="flex items-center justify-between gap-5 w-full p-1">
                             <p>Email</p>
-                            <input type="email" placeholder="Ex: Email@email.com" value={email} onChange={(e) => setEmail(e.target.value)} className="p-1 w-50 bg-mabi-surface-muted" />
+                            <input type="email" placeholder="Ex: Email@email.com" value={email} onChange={(e) => setEmail(e.target.value)} className="p-1 bg-mabi-surface-muted" />
                         </div>
-                        <div className="flex items-center gap-5 w-full p-1">
+                        <div className="flex items-center justify-between gap-5 w-full p-1">
                             <p>Recovery Code</p>
-                            <input type="text" placeholder="MABI-XXXX-XXXX-XXXX" value={recoveryCode} onChange={(e) => setRecoveryCode(e.target.value)} className="p-1 w-50 uppercase bg-mabi-surface-muted" />
+                            <input type="text" placeholder="MABI-XXXX-XXXX-XXXX" value={recoveryCode} onChange={(e) => setRecoveryCode(e.target.value)} className="p-1 uppercase bg-mabi-surface-muted" />
                         </div>
-                        <span className="text-[#C00000]">{msg}</span>
+                        <span className="text-[#C00000] text-wrap w-full">{msg}</span>
                         <button type="submit" className="btn" disabled={emailCheck}>{!emailCheck ? 'Verify' : 'Verifying...'}</button>
                     </form>
                 </div>
