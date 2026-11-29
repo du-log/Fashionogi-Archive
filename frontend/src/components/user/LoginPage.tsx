@@ -52,7 +52,7 @@ function LoginPage() {
             </div>
             <div className="relative flex flex-col items-center px-20 py-10 outline outline-mabi-border bg-mabi-surface gap-5">
                 <h1 className="text-4xl text-mabi-text-muted font-bold py-10">Sign In</h1>
-                <form method="POST" onSubmit={(e) => handleLogin(e)} className="flex flex-col gap-5 text-md w-full">
+                <form method="POST" onSubmit={(e) => handleLogin(e)} className="flex flex-col gap-5 text-md w-70">
                     <div className="flex gap-2 items-center w-full justify-between">
                         <label><MailIcon size={25}/></label>
                         <input type="email" className="bg-mabi-surface-muted p-1 w-60" autoComplete="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} />
@@ -64,7 +64,7 @@ function LoginPage() {
                         </div>
                     </div>
                     <a href="/recover" target="_blank" className="text-xs text-center text-mabi-text-muted hover:underline">Forgot password? Use a recovery code</a>
-                    <span className={`text-sm ${isSuccess ? 'text-[#00aa00]' : 'text-[#aa0000]'}`}>{(loginMsg && loginMsg) || (oauthError && `OAuth sign-in could not be completed (${oauthError}).`)}</span>
+                    <span className={`text-xs text-center text-wrap ${isSuccess ? 'text-[#00aa00]' : 'text-[#aa0000]'}`}>{(loginMsg && loginMsg) || (oauthError && `OAuth sign-in could not be completed (${oauthError}).`)}</span>
                     <button type="submit" className="rounded-lg bg-[#006000] px-2 py-3 cursor-pointer transition-color duration-50 hover:bg-[#008000] font-bold text-[#eeeeee] outline outline-[#ffffff90]">Log In</button>
                 </form>
                 <div className="flex flex-col gap-3 w-full">
