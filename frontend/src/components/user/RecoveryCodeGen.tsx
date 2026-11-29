@@ -5,7 +5,7 @@ import { AUTH_URL } from "../../utilities/MiscUtility";
 export default function RecoveryCodeGen() {
     const auth = useContext(AuthContext);
     const user = auth?.user ?? null;
-    const checkSession = auth?.checkSession ?? (() => {})
+    const checkSessionSoft = auth?.checkSessionSoft ?? (() => {})
 
     const [generatedCode, setGeneratedCode] = useState<string | null>(null);
     const [generating, setGenerating] = useState(false);
@@ -20,7 +20,7 @@ export default function RecoveryCodeGen() {
             if (res.ok) {
                 const data = await res.json();
                 setGeneratedCode(data.recovery_code);
-                checkSession();
+                checkSessionSoft();
             } else {
                 alert("Could not generate recovery code.");
             }
