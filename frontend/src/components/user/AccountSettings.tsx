@@ -206,10 +206,12 @@ function AccountSettings() {
                             <button className="btn btn-error btn-disabled w-fit">Request Account Deactivation</button>
                         </div>
                     </div>
+                    {/*
                     <h1 className="text-2xl border-y-1 border-mabi-border-heavy p-3 bg-mabi-surface">Notifications</h1>
                     <div className="flex flex-col gap-5 px-10">
                         <p>Not currently implemented.</p>
                     </div>
+                    */}
                 </div>
             </div>
         </>
