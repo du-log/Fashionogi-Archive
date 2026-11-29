@@ -125,9 +125,9 @@ export default function PasswordRecovery() {
     }
 
     return (
-        <div className="flex flex-col gap-4 items-center justify-center w-full h-[100vh] text-mabi-text bg-mabi-surface-muted">
+        <div className="flex flex-col items-center justify-center w-full h-[100vh] text-mabi-text bg-mabi-surface-muted">
             {!onPwForm && (
-                <div className="relative flex flex-col items-center px-20 py-10 outline outline-mabi-border bg-mabi-surface gap-10">
+                <div className="relative flex flex-col items-center px-20 py-10 outline-1 outline-mabi-border-heavy bg-mabi-surface gap-10">
                     <h1 className="text-3xl">Verify Email</h1>
                     <form onSubmit={verifyUser} className="flex flex-col items-center gap-5 text-md w-95">
                         <div className="flex items-center justify-between gap-5 w-full p-1">
@@ -144,20 +144,21 @@ export default function PasswordRecovery() {
                 </div>
             )}
             {onPwForm && !verified && (
-                <div className="flex flex-col gap-5 p-10 outline w-fit">
-                    <div className="flex flex-col gap-1">
-                        <div className="flex flex-col gap-6">
-                            <div className="flex flex-col gap-5 w-fit">
+                <div className="flex flex-col gap-5 p-10 outline-1 outline-mabi-border-heavy w-fit bg-mabi-surface">
+                    <p className="text-3xl text-center">New Password</p>
+                    <div className="flex flex-col gap-5">
+                        <div className="flex flex-col gap-5">
+                            <div className="flex gap-5 w-full items-center justify-between">
                                 <label htmlFor="passwordL">New Password</label>
                                 <div className="relative flex items-center w-fit">
-                                    <input className={`bg-mabi-surface px-2 py-1 ${pwErr.length > 0 ? 'outline-2 outline-[#FF0000]' : ''}`} type={showPw ? 'text' : 'password'} pattern="^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*\W)(?!.* ).{8.16}$" id="passwordL" value={password} onChange={(e) => setPassword(e.target.value)} required
+                                    <input className={`bg-mabi-surface-muted px-2 py-1 ${pwErr.length > 0 ? 'outline-2 outline-[#FF0000]' : ''}`} type={showPw ? 'text' : 'password'} pattern="^(?=.*[0-9])(?=.*[a-z])(?=.*[A-Z])(?=.*\W)(?!.* ).{8.16}$" id="passwordL" value={password} onChange={(e) => setPassword(e.target.value)} required
                                     title="Must contain at least one number, one uppercase letter, one lowercase letter, one special character, no spaces, and be between 8-16 characters" maxLength={16} />
                                     <p className={`absolute right-1 z-100 cursor-pointer text-sm ${showPw ? 'text-mabi-text/25' : ''}`} onClick={() => setShowPw((show) => !show)}>{showPw ? <EyeOffIcon size={20} /> : <EyeIcon size={20} />}</p>
                                 </div>
                             </div>
                             {password.length > 0 && (
                                 <>
-                                <div className="flex flex-col w-fit place-self-start bg-mabi-surface-muted outline-1 outline-mabi-border-heavy p-2">
+                                <div className="flex flex-col w-fit place-self-end bg-mabi-surface-muted outline-1 outline-mabi-border-heavy p-2">
                                     <div className="w-full h-1.5 bg-[#00000090] rounded-full overflow-hidden">
                                         <div className={`h-full transition-all duration-300 ${strength.width} ${strength.color}`} />
                                     </div>
@@ -173,22 +174,23 @@ export default function PasswordRecovery() {
                                 </div>
                                 </>
                             )}
-                            <div className="flex flex-col gap-5 w-fit">
+                            <div className="flex gap-5 w-full items-center justify-between">
                                 <label htmlFor="verifyL">Confirm Password</label>
-                                <input className={`bg-mabi-surface px-2 py-1 ${pwErr.length > 0 ? 'outline-2 outline-[#ff0000]' : ''}`} type='password' id="verifyL" value={verifyPw} onChange={(e) => setVerifyPw(e.target.value)} required />
+                                <input className={`bg-mabi-surface-muted px-2 py-1 ${pwErr.length > 0 ? 'outline-2 outline-[#ff0000]' : ''}`} type='password' id="verifyL" value={verifyPw} onChange={(e) => setVerifyPw(e.target.value)} required />
                             </div>
                         </div>
                         <div className="text-[#ff0000] flex flex-wrap w-60">{pwErr}</div>
-                        <div className="flex justify-center items-center gap-1">
+                        <div className="flex justify-center items-center">
                             <button className="btn btn-success w-fit" onClick={recoverPw} disabled={loading}>{!loading ? 'Change Password' : 'Processing...'}</button>
                         </div>
                     </div>
                 </div>
             )}
             {verified && (
-                <div>
-                    <p>Your password has been successfully changed! You may now log in.</p>
-                    <p>After logging in, we highly recommend going immediately to Settings and generating a new recovery code.</p>
+                <div className="flex flex-col bg-mabi-surface p-5 outline-1 outline-mabi-border-heavy gap-5 text-center text-lg max-w-7/12">
+                    <p className="text-4xl">Success!</p>
+                    <p>Your password has been changed. You may now log in.</p>
+                    <p>After logging in, we strongly recommend going immediately to the Settings and generating a new recovery code.</p>
                     <p>You may now close this window.</p>
                 </div>
             )}
