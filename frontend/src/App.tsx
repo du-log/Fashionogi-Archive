@@ -25,6 +25,7 @@ import { Analytics } from '@vercel/analytics/react';
 import SubmissionEdit from './components/submission/SubmissionEdit';
 import NewDashboard from './components/user/NewDashboard';
 import UsersList from './components/UsersList';
+import PasswordRecovery from './components/user/PasswordRecovery';
 
 function App() {
   return (
@@ -50,6 +51,7 @@ function App() {
           </Route>
           <Route path='/login' element={<LoginPage />} />
           <Route path='/register' element={<SignUpPage />} />
+          <Route path='/recover' element={<PasswordRecovery />} />
           <Route path='/admin' element={<AdminDashboard />}>
             <Route path='/admin/pending' element={<PendingSubs />} />
             <Route path='/admin/tags' element={<TagManagement />} />

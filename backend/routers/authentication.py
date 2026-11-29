@@ -174,9 +174,6 @@ def verify_recovery_credentials(payload: RecoveryVerifyPayload, db: Session = De
     if not auth.verify_pw(normalized, user.hashed_recovery_code):
         raise HTTPException(status_code = 400, detail = 'Invalid email or recovery code')
 
-    user.hashed_recovery_code = None
-    db.commit()
-
     return {'success': True, 'message': 'Email and recovery code verified. Proceed to password change.'}
 
 # Standalone password changing, only initiated after the verify is successful
@@ -186,12 +183,13 @@ def recover_password(payload: NewPasswordPayload, db: Session = Depends(get_db))
         select(models.User)
         .where(models.User.email == payload.email)
     )
-    user = db.execute(stmt).scalars.first()
+    user = db.execute(stmt).scalars().first()
     if not user:
         raise HTTPException(status_code = 404, detail = 'User not found')
 
     hashed_pw = auth.get_pw_hash(payload.new_pw)
     user.hashed_password = hashed_pw
+    user.hashed_recovery_code = None
     db.commit()
 
     return {'success': True, 'message': f"Password has been changed for user with email {user.email} at {func.now()} after successful verification."}

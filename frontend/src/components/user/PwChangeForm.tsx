@@ -4,26 +4,27 @@ import { EyeIcon, EyeOffIcon, CheckIcon, XIcon } from "lucide-react";
 import { AuthContext } from "../../contexts/AuthContext";
 
 const getPasswordStrength = (pw: string) => {
-        if (!pw) return { label: "", color: "bg-transparent", textColor: "", width: "w-0" };
-        
-        let score = 0;
+    if (!pw) return { label: "", color: "bg-transparent", textColor: "", width: "w-0" };
+    
+    let score = 0;
 
-        if (pw.length >= 8) score += 1;
+    if (pw.length >= 8) score += 1;
 
-        if (pw.length >= 12) score += 1;
+    if (pw.length >= 12) score += 1;
 
-        if (/[A-Z]/.test(pw)) score += 1;
+    if (/[A-Z]/.test(pw)) score += 1;
 
-        if (/[a-z]/.test(pw)) score += 1;
+    if (/[a-z]/.test(pw)) score += 1;
 
-        if (/[0-9]/.test(pw)) score += 1;
+    if (/[0-9]/.test(pw)) score += 1;
 
-        if (/[^A-Za-z0-9]/.test(pw)) score += 1;
+    if (/[^A-Za-z0-9]/.test(pw)) score += 1;
 
-        if (score < 3) return { label: "Weak", color: "bg-[#ff0000]", textColor: "text-[#ff0000]", width: "w-1/3" };
-        if (score < 5) return { label: "Medium", color: "bg-[#eab308]", textColor: "text-[#eab308]", width: "w-2/3" };
-        return { label: "Strong", color: "bg-[#00fa70]", textColor: "text-[#00fa70]", width: "w-full" };
-    }
+    if (score < 3) return { label: "Weak", color: "bg-[#ff0000]", textColor: "text-[#ff0000]", width: "w-1/3" };
+    if (score < 5) return { label: "Medium", color: "bg-[#eab308]", textColor: "text-[#eab308]", width: "w-2/3" };
+
+    return { label: "Strong", color: "bg-[#00fa70]", textColor: "text-[#00fa70]", width: "w-full" };
+}
 
 export default function PwChangeForm() {
     const [verifyPw, setVerifyPw] = useState<string>('');
