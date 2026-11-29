@@ -64,15 +64,10 @@ function LoginPage() {
                         </div>
                     </div>
                     <a href="/recover" target="_blank" className="text-xs text-center text-mabi-text-muted hover:underline">Forgot password? Use a recovery code</a>
-                    <span className={`text-sm ${isSuccess ? 'text-[#00aa00]' : 'text-[#aa0000]'}`}>{loginMsg}</span>
+                    <span className={`text-sm ${isSuccess ? 'text-[#00aa00]' : 'text-[#aa0000]'}`}>{(loginMsg && loginMsg) || (oauthError && `OAuth sign-in could not be completed (${oauthError}).`)}</span>
                     <button type="submit" className="rounded-lg bg-[#006000] px-2 py-3 cursor-pointer transition-color duration-50 hover:bg-[#008000] font-bold text-[#eeeeee] outline outline-[#ffffff90]">Log In</button>
                 </form>
                 <div className="flex flex-col gap-3 w-full">
-                    {oauthError && (
-                        <div className="p-2 text-xs bg-error/20 border border-error text-error">
-                            OAuth sign-in could not be completed ({oauthError}).
-                        </div>
-                    )}
                     <div className="flex items-center gap-2 my-1">
                         <hr className="flex-1 border-mabi-border" />
                         <span className="text-xs text-mabi-text-muted">OR</span>
