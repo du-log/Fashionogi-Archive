@@ -256,23 +256,16 @@ function SubmissionUpload() {
             <title>Submit a Style | Fashionogi Archive</title>
             <h2 className="text-3xl">Submit a Style</h2>
             <div className="relative flex w-full">
-                <input className="p-3 border-1 w-full text-md bg-mabi-surface-muted"
-                type="text"
-                placeholder="Style Name... (Required)"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                maxLength={100}
-                required
-                />
+                <input className="p-3 outline-1 outline-mabi-border-heavy w-full text-md bg-mabi-surface-muted" type="text" placeholder="Style Name... (Required)" value={title} onChange={(e) => setTitle(e.target.value)} maxLength={100} required />
                 <p className="absolute bottom-0 right-1 text-xs">{100 - title.length < 100 ? 100 - title.length : ""}</p>
             </div>
             <div className="relative flex w-full">
-                <textarea className="p-3 outline w-full bg-mabi-surface-muted text-md resize-none" placeholder="Description... (Required)" rows={5} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={200} required/>
+                <textarea className="p-3 outline-1 outline-mabi-border-heavy w-full bg-mabi-surface-muted text-md resize-none" placeholder="Description... (Required)" rows={5} value={description} onChange={(e) => setDescription(e.target.value)} maxLength={200} required/>
                 <p className="absolute bottom-0 right-1 text-xs">{200 - description.length < 200 ? 200 - description.length : ""}</p>
             </div>
             <div className="flex w-fit gap-3 items-center text-md">
                 <label htmlFor="gender" className="text-xl">Gender:</label>
-                <select id="gender" className="bg-mabi-surface-muted px-1" value={gender} onChange={(e) => setGender(e.target.value)}>
+                <select id="gender" className="bg-mabi-surface-muted px-1 outline-1 outline-mabi-border-heavy" value={gender} onChange={(e) => setGender(e.target.value)}>
                     <option value="all">All</option>
                     <option value="female">Female</option>
                     <option value="male">Male</option>
@@ -280,7 +273,7 @@ function SubmissionUpload() {
             </div>
             <div className="flex w-fit gap-3 items-center text-md">
                 <label htmlFor="race" className="text-xl">Race:</label>
-                <select id="race" className="bg-mabi-surface-muted px-1" value={race} onChange={(e) => setRace(e.target.value)}>
+                <select id="race" className="bg-mabi-surface-muted px-1 outline-1 outline-mabi-border-heavy" value={race} onChange={(e) => setRace(e.target.value)}>
                     <option value="all">All</option>
                     <option value="human">Human</option>
                     <option value="elf">Elf</option>
@@ -338,7 +331,7 @@ function SubmissionUpload() {
                 <div className="relative flex flex-col gap-2">
                     <h2 className="text-xl">Equipment Data</h2>
                     <h5 className="text-xs text-mabi-text-muted">At least one piece of equipment must be included. Only include equipment relevant to the style.</h5>
-                    <div className="flex flex-col max-h-[40vh] overflow-y-scroll gap-2 p-2 outline outline-mabi-border-heavy" style={{scrollbarWidth: "thin"}}>
+                    <div className="flex flex-col max-h-[40vh] overflow-y-scroll gap-2 p-2 outline-1 outline-mabi-border-heavy">
                         {equipmentSections.map((section) => (
                             <EquipmentAccordion 
                             key={section.key}

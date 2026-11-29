@@ -33,6 +33,14 @@ class RecoveryResetPayload(BaseModel):
     recovery_code: str
     new_password: str
 
+class RecoveryVerifyPayload(BaseModel):
+    email: str
+    recovery_code: str
+
+class NewPasswordPayload(BaseModel):
+    email: str
+    new_pw: str
+
 @router.post('/login')
 def login(response: Response, form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(get_db)):
     stmt = (
@@ -128,6 +136,8 @@ def generate_recovery_code(current_user: models.User = Depends(auth.get_current_
 
     return {'recovery_code': raw_code}
 
+# Deprecated, replaced with verification based on email of the user looking to recover their account
+# (This one was AI generated anyway out of laziness, was always planning to change recovery anyway)
 @router.post('/recovery-code/reset')
 def reset_password_using_recovery_code(payload: RecoveryResetPayload, db: Session = Depends(get_db)):
     stmt = (
@@ -148,6 +158,41 @@ def reset_password_using_recovery_code(payload: RecoveryResetPayload, db: Sessio
     db.commit()
 
     return {'success': True, 'message': 'Password has been changed. For your safety, please generate a new recovery code.'}
+
+# Uses email rather than username, much better imo
+@router.post('recovery/verify')
+def verify_recovery_credentials(payload: RecoveryVerifyPayload, db: Session = Depends(get_db)):
+    stmt = (
+        select(models.User)
+        .where(models.User.email == payload.email)
+    )
+    user = db.execute(stmt).scalars().first()
+    normalized = payload.recovery_code.replace('-', '').strip().upper()
+    if not user or not user.hashed_recovery_code:
+        raise HTTPException(status_code = 400, detail = 'Invalid email or recovery code')
+
+    if not auth.verify_pw(normalized, user.hashed_recovery_code):
+        raise HTTPException(status_code = 400, detail = 'Invalid email or recovery code')
+
+    return {'success': True, 'message': 'Email and recovery code verified. Proceed to password change.'}
+
+# Standalone password changing, only initiated after the verify is successful
+@router.patch('recovery/change-password')
+def recover_password(payload: NewPasswordPayload, db: Session = Depends(get_db)):
+    stmt = (
+        select(models.User)
+        .where(models.User.email == payload.email)
+    )
+    user = db.execute(stmt).scalars().first()
+    if not user:
+        raise HTTPException(status_code = 404, detail = 'User not found')
+
+    hashed_pw = auth.get_pw_hash(payload.new_pw)
+    user.hashed_password = hashed_pw
+    user.hashed_recovery_code = None
+    db.commit()
+
+    return {'success': True, 'message': f"Password has been changed for user with email {user.email} at {func.now()} after successful verification."}
 
 @router.get('/discord/login')
 def discord_login():

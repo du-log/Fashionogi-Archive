@@ -133,8 +133,8 @@ function Gallery() {
                 <form method="GET" onSubmit={applyFiltersHandler} className="flex flex-col w-fit px-5 py-3 outline-3 outline-mabi-border bg-mabi-surface-muted z-[10]">
                     <div className="flex gap-5 pt-3 pb-5 w-fit sm:text-md xl:text-lg items-center justify-center">
                         <h1 className="font-bold">Search By:</h1>
-                        <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="p-1 bg-mabi-surface w-30 outline outline-mabi-border" placeholder="Title" />
-                        <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className="p-1 bg-mabi-surface w-30 outline outline-mabi-border" placeholder="Username" />
+                        <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Title" />
+                        <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Username" />
                         <TagsComboBox tag={tag} setTag={setTag} />
                     </div>
                     <div className="flex gap-5 py-5 w-fit sm:text-md xl:text-lg items-center justify-center">
@@ -142,7 +142,7 @@ function Gallery() {
                         <div className="flex gap-2 items-center">
                             <label htmlFor="gender">Gender</label>
                             <select id="gender" value={gender} onChange={(e) => setGender(e.target.value)} 
-                            className="bg-mabi-surface p-1">
+                            className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy">
                                 <option value="">All</option>
                                 <option value="female">Female</option>
                                 <option value="male">Male</option>
@@ -151,7 +151,7 @@ function Gallery() {
                         <div className="flex gap-2 items-center">
                             <label htmlFor="race">Race</label>
                             <select id="race" value={race} onChange={(e) => setRace(e.target.value)} 
-                            className="bg-mabi-surface p-1">
+                            className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy">
                                 <option value="">All</option>
                                 <option value="elf">Elf</option>
                                 <option value="human">Human</option>
@@ -161,7 +161,7 @@ function Gallery() {
                         <div className="flex gap-2 items-center">
                             <label htmlFor="sort">Sort By</label>
                             <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
-                            className="bg-mabi-surface p-1">
+                            className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy">
                                 <option value="newest">Newest</option>
                                 <option value="oldest">Oldest</option>
                                 <option value="favorites">Favorites</option>
