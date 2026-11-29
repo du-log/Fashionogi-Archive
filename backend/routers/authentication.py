@@ -160,7 +160,7 @@ def reset_password_using_recovery_code(payload: RecoveryResetPayload, db: Sessio
     return {'success': True, 'message': 'Password has been changed. For your safety, please generate a new recovery code.'}
 
 # Uses email rather than username, much better imo
-@router.post('recovery/verify')
+@router.post('/recovery/verify')
 def verify_recovery_credentials(payload: RecoveryVerifyPayload, db: Session = Depends(get_db)):
     stmt = (
         select(models.User)
@@ -177,7 +177,7 @@ def verify_recovery_credentials(payload: RecoveryVerifyPayload, db: Session = De
     return {'success': True, 'message': 'Email and recovery code verified. Proceed to password change.'}
 
 # Standalone password changing, only initiated after the verify is successful
-@router.patch('recovery/change-password')
+@router.patch('/recovery/change-password')
 def recover_password(payload: NewPasswordPayload, db: Session = Depends(get_db)):
     stmt = (
         select(models.User)
