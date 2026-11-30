@@ -1,6 +1,6 @@
 /* Authentication Context file, all endpoint connections utilized for user auth are in AuthProvider */
 
-import { createContext } from "react"
+import { createContext } from "react";
 import type { AuthStatus } from "../components/user/AccountSettingsSecuritySection";
 
 export type User = {
