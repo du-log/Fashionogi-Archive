@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from database import get_db, engine, Base
+from database import engine, Base
 
 from routers import authentication, miscellaneous, submissions, users, admin, news, notifications
 

@@ -41,6 +41,12 @@ equipment_seed.json
 PERSONAL.md
 scripts/
 
+# Linting & testing
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

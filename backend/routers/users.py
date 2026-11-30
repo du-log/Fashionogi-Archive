@@ -13,7 +13,8 @@ from routers.notifications import get_notifications, get_admin_notifications
 import os
 import uuid
 import boto3
-import models, auth
+import models
+import auth
 
 router = APIRouter(prefix = '/api/users', tags = ['Users'])
 
@@ -50,7 +51,7 @@ class UserProfileResponse(UserProfileUpdate):
     avatar_id: Optional[str] = None
     active_title: ActiveTitleSchema
 
-    class Config:
+    class ConfigDict:
         from_attributes = True
 
 class EquipTitlePayload(BaseModel):
