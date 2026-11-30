@@ -7,6 +7,7 @@ import AvatarSettings from "./AvatarSettings";
 import type { userProfile } from "./UserProfile";
 import RecoveryCodeGen from "./RecoveryCodeGen";
 import OAuthAccounts from "./OAuthAccounts";
+import { useToast } from "../../contexts/ToastContext";
 
 function AccountSettings() {
     const auth = useContext(AuthContext);
@@ -27,6 +28,8 @@ function AccountSettings() {
     const [bio, setBio] = useState<string | null | undefined>('');
     const [server, setServer] = useState<string | null | undefined>('');
     const [ign, setIgn] = useState<string | null | undefined>('');
+
+    const { showToast } = useToast();
 
     const handleNameCheck = async (username: string) => {
         setAvailable(false);
@@ -65,7 +68,7 @@ function AccountSettings() {
             credentials: 'include'
         })
         if (res.ok) {
-            alert('Sucessfully changed username. \nReturning back to login.');
+            showToast('Sucessfully changed username. \nReturning back to login.', 'success');
             logout();
         }
     }
@@ -92,7 +95,7 @@ function AccountSettings() {
                 setBio(newData?.bio);
                 setServer(newData?.server);
                 setIgn(newData?.in_game_name);
-                alert('Profile successfully updated.');
+                showToast('Profile successfully updated.', 'info');
             } else {
                 console.error('Profile update failed.');
             }

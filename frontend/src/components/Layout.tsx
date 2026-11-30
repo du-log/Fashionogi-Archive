@@ -4,6 +4,7 @@ import Footer from "./Footer";
 import { useEffect, useState } from "react";
 import Coco from "../assets/Coco.png";
 import Ropa from "../assets/Ropa_(NPC).png";
+import ToastContainer from "./ToastContainer";
 
 function Layout() {
     const [theme, setTheme] = useState(() => {
@@ -25,6 +26,7 @@ function Layout() {
             <div className="flex flex-col w-full pt-42 pb-58 z-10">
                 <Outlet />
             </div>
+            <ToastContainer />
             <Footer theme={theme} />
             <div className="fixed flex justify-center items-end w-[100vw] h-[100vh] opacity-10">
                 <div className="flex w-full h-full justify-between items-end px-20">
