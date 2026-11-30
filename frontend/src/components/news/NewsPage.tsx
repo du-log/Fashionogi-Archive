@@ -38,7 +38,7 @@ function NewsPage() {
     }, [])
 
     return (
-        <div className={`flex flex-col gap-5 min-h-[86vh] px-5 xl:px-[20%] py-20 text-mabi-text transition-opacity duration-200 ease-in-out ${pageLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+        <div className={`flex flex-col gap-5 min-h-[69vh] px-5 xl:px-[20%] py-20 text-mabi-text transition-opacity duration-200 ease-in-out ${pageLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
             <title>News and Announcements | Fashionogi Archive</title>
             <div className="relative flex items-center border-b border-mabi-border-heavy pb-2">
                 <h1 className="text-4xl">Site News and Announcements</h1>
@@ -49,7 +49,7 @@ function NewsPage() {
             <div className="flex flex-col w-full p-5">
                 <div className="grid grid-cols-3 xl:grid-cols-4 gap-5 w-full p-1 place-items-center">
                     {articles.map((item) => (
-                        <div key={item.id} className="transition-transform duration-[0.2s] bg-mabi-surface hover:scale-101 rounded-xl"><NewsCard news={item} /></div>
+                        <div key={item.id} className="transition-transform duration-100 bg-mabi-surface hover:scale-105 rounded-xl"><NewsCard news={item} /></div>
                     ))}
                 </div>
             </div>

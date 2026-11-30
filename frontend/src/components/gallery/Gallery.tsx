@@ -127,17 +127,17 @@ function Gallery() {
     }, [fetchGallery, searchParams]);
 
     return (
-        <div className={`flex flex-col items-center w-full min-h-[86vh] px-[10%] xl:px-[20%] py-10 text-mabi-text transition-opacity duration-200 ease-in-out ${pageLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+        <div className={`flex flex-col items-center w-full min-h-[69vh] px-[10%] xl:px-[20%] py-10 text-mabi-text transition-opacity duration-200 ease-in-out ${pageLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
             <title>Gallery | Fashionogi Archive</title>
-            <div className="flex flex-col items-center w-full min-h-[86vh] px-[10%] py-10">
-                <form method="GET" onSubmit={applyFiltersHandler} className="flex flex-col w-fit px-5 py-3 outline-3 outline-mabi-border bg-mabi-surface-muted z-[10]">
-                    <div className="flex gap-5 pt-3 pb-5 w-fit sm:text-md xl:text-lg items-center justify-center">
+            <div className="flex flex-col items-center w-full min-h-[50vh] px-[10%] py-10">
+                <form method="GET" onSubmit={applyFiltersHandler} className="flex flex-col w-fit p-5 outline-3 outline-mabi-border bg-mabi-surface-muted z-10">
+                    <div className="grid grid-cols-4 py-5 w-full sm:text-md xl:text-lg items-center place-items-start">
                         <h1 className="font-bold">Search By:</h1>
                         <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Title" />
                         <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Username" />
                         <TagsComboBox tag={tag} setTag={setTag} />
                     </div>
-                    <div className="flex gap-5 py-5 w-fit sm:text-md xl:text-lg items-center justify-center">
+                    <div className="grid grid-cols-4 py-5 w-full sm:text-md xl:text-lg items-center place-items-start">
                         <h1 className="font-bold">Filter By:</h1>
                         <div className="flex gap-2 items-center">
                             <label htmlFor="gender">Gender</label>
