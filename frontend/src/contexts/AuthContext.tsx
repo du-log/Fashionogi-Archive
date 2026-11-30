@@ -1,7 +1,6 @@
 /* Authentication Context file, all endpoint connections utilized for user auth are in AuthProvider */
 
 import { createContext } from "react";
-import type { AuthStatus } from "../components/user/AccountSettingsSecuritySection";
 
 export type User = {
     id: number,
@@ -14,6 +13,19 @@ export type User = {
     email: string,
     notif_amt: number,
     pending_amt?: number
+}
+
+export interface AuthStatus {
+    is_verified: boolean,
+    has_password: boolean,
+    has_recovery_code: boolean,
+    discord_linked: boolean,
+    discord_username?: string | null,
+    discord_avatar?: string | null,
+    google_linked: boolean,
+    google_name?: string | null,
+    google_email?: string | null,
+    google_avatar?: string | null
 }
 
 type AuthContextType = {
