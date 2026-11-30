@@ -8,6 +8,7 @@ import TagsComboBox from "./TagsComboBox";
 import type { EquipmentItem, SlotKey } from "./SubmissionUpload";
 import EquipmentAccordion from "./EquipmentAccordion";
 import { SUBS_URL } from "../../utilities/MiscUtility";
+import { useToast } from "../../contexts/ToastContext";
 
 function rgbToHex(r: number, g: number, b: number): string {
     return "#" + (1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1);
@@ -35,6 +36,8 @@ export default function SubmissionEdit() {
     const [g, setG] = useState<number>(0);
     const [b, setB] = useState<number>(0);
     const [hex, setHex] = useState<string>('');
+
+    const { showToast } = useToast();
 
     const defaultItem = (slot: string): EquipmentItem => ({
         slot,
@@ -127,7 +130,7 @@ export default function SubmissionEdit() {
     ];
 
     const handleUpdate = async () => {
-        if (!title || !description || !equipment || !tags) return alert('One or more fields are missing or empty.');
+        if (!title || !description || !equipment || !tags) return showToast('One or more fields are missing or empty.', 'warning');
         try {
             setUpdating(true);
             const formData = new FormData();
@@ -140,7 +143,7 @@ export default function SubmissionEdit() {
         
             const cleanEquipment = equipmentSanitize(equipment);
             if (cleanEquipment.length === 0) {
-                return alert('Please include at least one item in the equipment data.');
+                return showToast('Please include at least one item in the equipment data.', 'error');
             }
             formData.append('equipment', JSON.stringify(cleanEquipment));
         
@@ -150,14 +153,14 @@ export default function SubmissionEdit() {
                 credentials: 'include'
             });
             if(res.ok) {
-                alert('Update successful!');
+                showToast('Style updated and awaiting review.', 'success');
                 navigate(`/fashion/id/${id}`);
             } else {
-                alert('Update failed. Please try again later.');
+                showToast('Style update failed. Please try again later.');
             }
         } catch (err) {
             console.error('Update Failed', err);
-            alert('Update failed. Server may be down.');
+            showToast('Update failed. Server may be down.');
         } finally {
             setUpdating(false);
         }
@@ -305,7 +308,7 @@ export default function SubmissionEdit() {
                             <button className="btn btn-success" onClick={() => setHex(rgbToHex(r, g, b))}>Convert</button>
                             <button className="btn btn-warning" onClick={() => {
                                 navigator.clipboard.writeText(hex);
-                                alert('Copied to clipboard!');
+                                showToast('Copied to clipboard!', 'info');
                             }}>Copy</button>
                         </div>
                     </div>

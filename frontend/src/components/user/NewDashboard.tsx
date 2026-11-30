@@ -12,6 +12,7 @@ import TitleBadge from "./TitleBadge";
 import type { TitleProps } from "./TitleModalBody";
 import TitleModalBody from "./TitleModalBody";
 import type { notifMsg } from "../navbartop/Notifications";
+import { useToast } from "../../contexts/ToastContext";
 
 export default function NewDashboard() {
     const auth = useContext(AuthContext);
@@ -36,6 +37,8 @@ export default function NewDashboard() {
 
     const [titleModalOpen, setTitleModalOpen] = useState<boolean>(false);
     const [titles, setTitles] = useState<TitleProps | null>(null);
+
+    const { showToast } = useToast();
 
     const formattedDate = (date: string): string =>
         new Date(date).toLocaleDateString('en-US', {
@@ -133,12 +136,12 @@ export default function NewDashboard() {
             if (res.ok) {
                 fetchUserData();
                 checkSession();
-                alert('Title changed!');
+                showToast('Title changed!', 'success');
                 setTitleModalOpen(false);
             }
         } catch (e) {
             console.error('Could not update title', e);
-            alert('Could not update your title. Possibly some API error.');
+            showToast('Could not update your title. Possibly some API error.', 'error');
         }
     }
 

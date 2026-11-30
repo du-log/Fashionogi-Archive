@@ -11,6 +11,7 @@ import remarkBreaks from "remark-breaks";
 import remarkRehype from "remark-rehype";
 import CardImageHandler from "./CardImageHandler";
 import GalleryImageHandler from "./GalleryImageHandler";
+import { useToast } from "../../contexts/ToastContext";
 
 export interface UploadImageItem {
     id: number,
@@ -77,6 +78,8 @@ function SubmissionUpload() {
     const [g, setG] = useState<number>(0);
     const [b, setB] = useState<number>(0);
     const [hex, setHex] = useState<string>('');
+
+    const { showToast } = useToast();
 
     const defaultItem = (slot: string): EquipmentItem => ({
         slot,
@@ -155,7 +158,7 @@ function SubmissionUpload() {
     }
     
     const handleUpload = async () => {
-        if (cardImages.length < 1 || !title || !description || !equipment || !tags) return alert('One or more fields are missing or empty.');
+        if (cardImages.length < 1 || !title || !description || !equipment || !tags) return showToast('One or more fields are missing or empty.', 'warning');
 
         try {
             setUploading(true);
@@ -170,7 +173,7 @@ function SubmissionUpload() {
 
             const cleanEquipment = equipmentSanitize(equipment);
             if (cleanEquipment.length === 0) {
-                return alert('Please include at least one item in the equipment data.');
+                return showToast('Please include at least one item in the equipment data.', 'warning');
             }
             formData.append('equipment', JSON.stringify(cleanEquipment));
 
@@ -187,15 +190,15 @@ function SubmissionUpload() {
             });
             const data = await res.json();
             if(res.ok) {
-                alert('Upload successful!');
+                showToast('Style submitted and awaiting review.', 'success');
                 setTitle('');
                 navigate(`/fashion/id/${data.submission_id}`);
             } else {
-                alert(data.detail || 'You have reached the limit for uploads within 24 hours. Please try again later.');
+                showToast(data.detail || 'You have reached the limit for uploads within 24 hours. Please try again later.', 'warning');
             }
         } catch (err) {
             console.error('Upload Failed', err);
-            alert('Upload failed. Server may be down.');
+            showToast('Upload failed. Server may be down.', 'error');
         } finally {
             setUploading(false);
         }
@@ -353,7 +356,7 @@ function SubmissionUpload() {
                             <button className="btn btn-success" onClick={() => setHex(rgbToHex(r, g, b))}>Convert</button>
                             <button className="btn btn-warning" onClick={() => {
                                 navigator.clipboard.writeText(hex);
-                                alert('Copied to clipboard!');
+                                showToast('Copied to clipboard!', 'info');
                             }}>Copy</button>
                         </div>
                     </div>

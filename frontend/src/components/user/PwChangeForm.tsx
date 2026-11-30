@@ -2,6 +2,7 @@ import { useState, useEffect, useContext } from "react"
 import { USERS_URL } from "../../utilities/MiscUtility";
 import { EyeIcon, EyeOffIcon, CheckIcon, XIcon } from "lucide-react";
 import { AuthContext } from "../../contexts/AuthContext";
+import { useToast } from "../../contexts/ToastContext";
 
 const getPasswordStrength = (pw: string) => {
     if (!pw) return { label: "", color: "bg-transparent", textColor: "", width: "w-0" };
@@ -41,7 +42,8 @@ export default function PwChangeForm() {
 
     const auth = useContext(AuthContext);
     if (!auth) throw new Error('AuthContext not provided');
-    const {logout} = auth;
+    const { logout } = auth;
+    const { showToast } = useToast();
 
     const requirements = [
         {label: '8-16 characters', met: password.length >= 8 && password.length <= 16},
@@ -93,7 +95,7 @@ export default function PwChangeForm() {
             credentials: 'include'
         });
         if (res.ok) {
-            alert('Password successfully changed. Returning to login.');
+            showToast('Password successfully changed. Returning to login.', 'success');
             logout();
         }
     }

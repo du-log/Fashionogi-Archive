@@ -7,6 +7,7 @@ import remarkGfm from "remark-gfm";
 import remarkBreaks from "remark-breaks";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
+import { useToast } from "../../contexts/ToastContext";
 
 export type Article = {
     id: number,
@@ -33,10 +34,12 @@ function NewsPage() {
 
     const [articles, setArticles] = useState<Article[]>([]);
 
+    const { showToast } = useToast();
+
     const newArticleHandler = async () => {
         const formData = new FormData();
         if (title.length === 0 || description.length === 0 || context.length === 0) {
-            alert('Fields cannot be empty.');
+            showToast('Fields cannot be empty.', 'error');
             return;
         }
 
@@ -53,7 +56,7 @@ function NewsPage() {
             });
 
             if (res.ok) {
-                alert('Successfully created new article!');
+                showToast('New article successfully created!');
                 resetFields();
                 setModalOpen(false);
                 fetchArticles();

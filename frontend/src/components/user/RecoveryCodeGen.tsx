@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { AuthContext } from "../../contexts/AuthContext";
 import { AUTH_URL } from "../../utilities/MiscUtility";
+import { useToast } from "../../contexts/ToastContext";
 
 export default function RecoveryCodeGen() {
     const auth = useContext(AuthContext);
@@ -9,6 +10,8 @@ export default function RecoveryCodeGen() {
 
     const [generatedCode, setGeneratedCode] = useState<string | null>(null);
     const [generating, setGenerating] = useState(false);
+
+    const { showToast } = useToast();
     
     const handleGenerateCode = async () => {
         setGenerating(true);
@@ -22,11 +25,11 @@ export default function RecoveryCodeGen() {
                 setGeneratedCode(data.recovery_code);
                 checkSessionSoft();
             } else {
-                alert("Could not generate recovery code.");
+                showToast('Could not generate recovery code.', 'warning');
             }
         } catch (err) {
             console.error(err);
-            alert("Error generating recovery code.");
+            showToast('Error generating recovery code.', 'error');
         } finally {
             setGenerating(false);
         }

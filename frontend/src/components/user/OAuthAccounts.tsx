@@ -1,11 +1,14 @@
 import { useContext } from "react";
 import { AuthContext } from "../../contexts/AuthContext";
 import { AUTH_URL } from "../../utilities/MiscUtility";
+import { useToast } from "../../contexts/ToastContext";
 
 export default function OAuthAccounts() {
     const auth = useContext(AuthContext);
     const user = auth?.user ?? null;
     const checkSession = auth?.checkSession ?? (() => {});
+
+    const { showToast } = useToast();
 
     const handleOAuthLink = async (provider: "discord" | "google") => {
         try {
@@ -17,11 +20,11 @@ export default function OAuthAccounts() {
                 const data = await res.json();
                 window.location.href = data.url;
             } else {
-                alert("Your session expired or changed. Please log out and log back in first.");
+                showToast('Your session expired or changed. Please log out and log back in first.', 'warning');
             }
         } catch (err) {
             console.error(err);
-            alert(`Could not start ${provider} linking.`);
+            showToast(`Could not start ${provider} linking.`, 'error');
         }
     };
 
@@ -34,11 +37,11 @@ export default function OAuthAccounts() {
             if (res.ok) {
                 checkSession();
             } else {
-                alert(`Could not unlink from ${provider} account.`);
+                showToast(`Could not unlink from ${provider} account.`, 'warning');
             }
         } catch (err) {
             console.error(err);
-            alert(`Could not initiate unlinking from ${provider}.`);
+            showToast(`Could not initiate unlinking from ${provider}.`, 'error');
         }
     }
 
