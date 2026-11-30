@@ -27,6 +27,7 @@ import NewDashboard from './components/user/NewDashboard';
 import UsersList from './components/UsersList';
 import PasswordRecovery from './components/user/PasswordRecovery';
 import { ToastProvider } from './contexts/ToastProvider';
+import ArticleCreate from './components/news/ArticleCreate';
 
 function App() {
   return (
@@ -48,6 +49,7 @@ function App() {
               <Route path='/about' element={<About />} />
               <Route path='/guidelines' element={<Rules />} />
               <Route path='/news' element={<NewsPage />} />
+              <Route path='/news/create' element={<ArticleCreate />} />
               <Route path='/news/article/:id' element={<ArticlePage />} />
               <Route path='/users' element={<UsersList />} />
             </Route>
