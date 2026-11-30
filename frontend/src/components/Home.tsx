@@ -21,6 +21,7 @@ function Home() {
     const navigate = useNavigate();
 
     useEffect(() => {
+        document.documentElement.scrollTop = 0;
         const fetchData = async () => {
             setLoading(true);
 
@@ -44,7 +45,6 @@ function Home() {
                 setTimeout(() => setLoading(false), 50);
             }
         }
-        document.documentElement.scrollTop = 0;
         fetchData();
     }, [])
 
@@ -52,12 +52,12 @@ function Home() {
         <>
             <title>Home | Fashionogi Archive</title>
             {isLoading && (
-                <div className={`flex flex-col items-center justify-center min-h-[69.1vh]`}>
+                <div className={`flex flex-col items-center justify-center min-h-[69vh]`}>
                     <span>Loading...</span>
                     <span className="loading loading-ring loading-xl" />
                 </div>
             )}
-            <div className={`flex flex-col gap-10 w-full min-h-[86vh] px-[10%] xl:px-[20%] text-mabi-text transition-opacity duration-200 ease-in-out ${isLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+            <div className={`flex flex-col gap-10 w-full min-h-[69vh] px-[10%] xl:px-[20%] text-mabi-text transition-opacity duration-200 ease-in-out ${isLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
                 <div className="flex flex-col w-full gap-10">
                     <div className="flex flex-col gap-5 py-10 border-b border-mabi-border-heavy">
                         <h1 className="text-7xl text-mabi-text-muted leading-tight">Discover your Erinn Style</h1>
@@ -91,20 +91,20 @@ function Home() {
                         )))}
                     </div>
                 </div>
-                <div className="flex flex-col gap-5 w-full xl:px-[20%]">
-                    {/*
-                    <h1 className="font-bold text-2xl text-mabi-text-muted text-center">Explore the Styles</h1>
-                    <div className="flex gap-3 justify-center">
-                        <button onClick={() => navigate('/gallery?tag=casual')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Casual</button>
-                        <button onClick={() => navigate('/gallery?tag=formal')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Formal</button>
-                        <button onClick={() => navigate('/gallery?tag=combat')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Combat</button>
-                        <button onClick={() => navigate('/gallery?tag=techwear')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Techwear</button>
-                        <button onClick={() => navigate('/gallery?tag=cosplay')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Cosplay</button>
+                <div className="flex flex-col gap-10 w-full xl:px-[20%]">
+                    <div className="flex flex-col gap-5 w-full xl:px-[20%]">
+                        <h1 className="font-bold text-2xl text-mabi-text text-center">Explore the Styles</h1>
+                        <div className="flex gap-3 justify-center">
+                            <button onClick={() => navigate('/gallery?tag=casual')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Casual</button>
+                            <button onClick={() => navigate('/gallery?tag=formal')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Formal</button>
+                            <button onClick={() => navigate('/gallery?tag=combat')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Combat</button>
+                            <button onClick={() => navigate('/gallery?tag=techwear')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Techwear</button>
+                            <button onClick={() => navigate('/gallery?tag=cosplay')} className="btn h-fit py-2 px-4 rounded-lg bg-mabi-surface-muted hover:bg-mabi-border-heavy transition-colors border border-mabi-border text-xl text-mabi-text font-bold hover:text-mabi-surface">Cosplay</button>
+                        </div>
                     </div>
-                    */}
                     <div className="flex gap-3 justify-center">
-                        <button onClick={() => navigate('/gallery')} className="h-fit py-2 px-4 btn btn-outline btn-xl hover:text-mabi-surface hover:bg-mabi-border">Browse the Gallery</button>
-                        <button onClick={() => {if (user) {navigate('/upload')} else {navigate('/login')}}} className="h-fit py-2 px-4 btn btn-outline btn-xl hover:btn-success hover:text-[#aaff00]">Submit a Style</button>
+                        <button onClick={() => navigate('/gallery')} className="h-fit py-2 px-4 btn btn-outline btn-xl hover:text-mabi-gold hover:bg-mabi-base">Browse the Gallery</button>
+                        <button onClick={() => {if (user) {navigate('/upload')} else {navigate('/login')}}} className="h-fit py-2 px-4 btn btn-outline btn-xl hover:bg-mabi-base hover:text-mabi-gold">Submit a Style</button>
                     </div>
                 </div>
             </div>
