@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import type { User } from "../../contexts/AuthContext";
 import { SUBS_URL } from "../../utilities/MiscUtility";
+import { useToast } from "../../contexts/ToastContext";
 
 export default function DashboardDropdown( {styleId, styleStatus, activeTab, activeUser, fetchFavorites, fetchQueue} : {styleId: number, styleStatus?: string, activeTab: string, activeUser: User | null, fetchFavorites: () => void, fetchQueue: () => void} ) {
     const [menuOpen, setMenuOpen] = useState<boolean>(false);
@@ -10,6 +11,8 @@ export default function DashboardDropdown( {styleId, styleStatus, activeTab, act
     const [unliConfOpen, setUnliConfOpen] = useState<boolean>(false);
     const [reliConfOpen, setReliConfOpen] = useState<boolean>(false);
     const menuRef = useRef<HTMLDivElement | null>(null);
+
+    const { showToast } = useToast();
 
     const toggleFavorite = async () => {
         if (!activeUser) return;
@@ -21,6 +24,7 @@ export default function DashboardDropdown( {styleId, styleStatus, activeTab, act
             if (res.ok) {
                 const data = await res.json();
                 console.log(data);
+                showToast('Style unfavorited.', 'info');
                 fetchFavorites();
             }
         } catch (err) {
@@ -34,6 +38,7 @@ export default function DashboardDropdown( {styleId, styleStatus, activeTab, act
             credentials: 'include'
         })
         if (res.ok) {
+            showToast('Style has been deleted.', 'info');
             fetchQueue();
             setDelConfOpen(false);
         }
@@ -45,6 +50,7 @@ export default function DashboardDropdown( {styleId, styleStatus, activeTab, act
             credentials: 'include'
         })
         if (res.ok) {
+            showToast('Style has been unlisted.', 'info');
             fetchQueue();
             setUnliConfOpen(false);
         }
@@ -56,6 +62,7 @@ export default function DashboardDropdown( {styleId, styleStatus, activeTab, act
             credentials: 'include'
         })
         if (res.ok) {
+            showToast('Style has been relisted and is pending approval.', 'info');
             fetchQueue();
             setReliConfOpen(false);
         }

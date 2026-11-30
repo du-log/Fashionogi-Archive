@@ -92,6 +92,7 @@ export default function NewDashboard() {
                 credentials: 'include'
             });
             if (res.ok) {
+                showToast('User unfollowed.', 'info');
                 fetchFollowing();
             }
         } catch (err) {
