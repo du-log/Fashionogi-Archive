@@ -1,0 +1,5 @@
+[lint]
+select = ["E", "F"]
+ignore = ["E501", "E712", "E402"]
+
+extend-exclude = ["alembic/versions"]
