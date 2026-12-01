@@ -1,12 +1,12 @@
+import os
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from database import Base, get_db
 from main import app
-from config import SQLALCHEMY_DATABASE_URL_LOCAL
 
-test_engine = create_engine(SQLALCHEMY_DATABASE_URL_LOCAL)
+test_engine = create_engine(os.getenv('DATABASE_URL'))
 TestingSessionLocal = sessionmaker(autocommit = False, autoflush = False, bind = test_engine)
 
 @pytest.fixture(scope = 'session', autouse = True)
