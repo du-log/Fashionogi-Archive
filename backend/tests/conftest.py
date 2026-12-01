@@ -1,4 +1,8 @@
 import os
+from dotenv import load_dotenv
+
+os.environ.setdefault('SQLALCHEMY_DATABASE_URL_PROD', 'postgresql://fashionogi_test:test_password@localhost:5432/fashionogi_test',)
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine

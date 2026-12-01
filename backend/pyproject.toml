@@ -1,6 +1,6 @@
 [tool.ruff.lint]
 select = ["E", "F"]
-ignore = ["E501", "E712"]
+ignore = ["E501", "E712", "E402"]
 
 [tool.ruff]
 extend-exclude = ["alembic/versions"]
