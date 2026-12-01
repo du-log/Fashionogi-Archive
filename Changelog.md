@@ -1,5 +1,38 @@
 # Changelog
 
+## 11/30/2026
+Trying to add CI pipeline for the repository to protect myself from stupid errors and stop pushing broken builds.
+
+## 11/29/2026
+Toast notifications and changing password recovery flow from the login screen.
+
+- Added toast notifications.
+  - This completely replaces all of the alerts that were being used.
+  - Later on, I'll add options to the Settings screen to change your preferences on how/where they're displayed and appear.
+
+- Added a soft session check.
+
+- Implemented two new endpoints for password recovery.
+  - The original endpoint utilized the user's username. This was honestly not a good idea, though I was going to change it anyway because it was just an AI gen'd placeholder kinda thing.
+  - This time, we'll verify with the email and recovery code. Then, after verifying we'll allow the user to change the password.
+
+- Modified the login screen layout, separated the password recovery from the OAuth.
+  - Moved OAuth directly into the login screen rather than separated with its own component.
+  - Password recovery now has its own screen, opened using a tag href with _blank target to open a new tab/window. After verifying and changing password, you can then just close it and login immediately.
+
+## 11/27/2026
+Lightweight notifications system and other changes.
+
+- Implemented a notifications system that displays submission approval/rejection, favoriting.
+  - Pretty lightweight, kind of rough too. Fetching happens if you click the bell, but notifying on the icon is done from /me.
+
+- Added a user feed that mirrors the notifications.
+  - Additional is that for users you follow, you can see any new styles that they've uploaded and have been approved.
+
+- Changed fetching for the user dashboard.
+  - Originally, would fetch everything all at once which was quite heavy, especially if you have a lot of submissions and/or favorites. Now, it'll only fetch on the tab changes.
+  - It'll still do the initial fetch for submissions and favorites, sadly. I'll get to changing that at least for displaying amounts.
+
 ## 11/16/2026
 OAuth implementation and recovery code update.
 
