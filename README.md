@@ -22,6 +22,7 @@ My hope is that the Archive will successfully serve a niche in the Mabinogi comm
 * Search bar for looking up users and submissions.
 * Two themes, light and dark.
 * Preset titles with ways to unlock them.
+* Lightweight notification system and user feed on the dashboard.
 
 ## Roadmap
 Below is the current feature roadmap for the future, in no particular order.
@@ -34,7 +35,6 @@ Below is the current feature roadmap for the future, in no particular order.
 * Grouping outfits into shareable public collections.
 * Email-based verification and password recovery.
 * Deep Equipment Search: Direct queries for specific items.
-* Lightweight notification system.
 
 ## Support & Contact
 Please post any bug reports under Issues.

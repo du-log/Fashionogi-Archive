@@ -10,11 +10,11 @@ from alembic import context
 
 from config import SQLALCHEMY_DATABASE_URL_PROD
 
+from database import Base
+#import models
+
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.join(BASE_DIR, 'backend'))
-
-from database import Base
-import models
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

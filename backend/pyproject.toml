@@ -1,0 +1,10 @@
+[tool.ruff.lint]
+select = ["E", "F"]
+ignore = ["E501", "E712", "E402"]
+
+[tool.ruff]
+extend-exclude = ["alembic/versions"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -5,7 +5,8 @@ from database import get_db
 from routers.services.service_funcs import create_notification
 
 import os
-import models, auth
+import models
+import auth
 
 router = APIRouter(prefix = '/api/admin', tags = ['Administrator'])
 

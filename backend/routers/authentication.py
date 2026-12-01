@@ -321,7 +321,7 @@ def discord_callback(
             current_user = current_user,
             db = db
         )
-    except HTTPException as e:
+    except HTTPException:
         err_slug = 'oauth_not_registered'
         return RedirectResponse(f'{FRONTEND_URL}/login?error={err_slug}')
 
@@ -390,7 +390,7 @@ def google_callback(
             current_user = current_user,
             db = db
         )
-    except HTTPException as e:
+    except HTTPException:
         err_slug = 'oauth_not_registered'
         return RedirectResponse(f'{FRONTEND_URL}/login?error={err_slug}')
 
