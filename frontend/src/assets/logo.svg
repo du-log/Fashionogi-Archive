@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="72" viewBox="0 0 280 72">
+  <rect x="1" y="1" width="278" height="70" rx="16" fill="#008000" stroke="#758277" stroke-width="1" />
+  <text x="140" y="34" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" font-style="italic">
+    Fashionogi Archive
+  </text>
+  <text x="140" y="55" text-anchor="middle" fill="#FFD700" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-style="italic">
+    Discover your Erinn Style
+  </text>
+</svg>
