@@ -37,8 +37,6 @@ Below is the current feature roadmap for the future, in no particular order.
 * Deep Equipment Search: Direct queries for specific items.
 
 ## Support & Contact
-Please post any bug reports under Issues.
-
 If you would like to provide feedback or ideas for the website, please email me or send me a message.
 
 The website is also running on free plans for the infrastructure.  

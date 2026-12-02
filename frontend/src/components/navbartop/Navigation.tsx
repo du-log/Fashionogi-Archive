@@ -3,6 +3,7 @@ import UserCollapse from "./UserCollapse";
 import SearchBarComboBox from "./SearchBarComboBox";
 import { Moon, Sun } from "lucide-react";
 import Notifications from "./Notifications";
+import logo from "../../assets/logo.svg";
 
 function Navigation( {theme, toggleTheme} : {theme: string, toggleTheme: () => void} ) {
     const navigate = useNavigate();
@@ -16,10 +17,11 @@ function Navigation( {theme, toggleTheme} : {theme: string, toggleTheme: () => v
                     <Link to='/users'><p className={`${theme === 'light' ? 'hover:text-[#FFF]/75' : 'hover:text-mabi-orange'}`}>Users</p></Link>
                 </div>
                 <div className="middle relative flex w-full justify-center items-center">
-                    <div className="flex flex-col justify-center items-center p-2 rounded-2xl w-fit bg-[#00700050] outline-1 outline-mabi-border cursor-pointer" onClick={() => navigate('/')}>
-                        <h2 className="text-2xl italic font-bold text-white">Fashionogi Archive</h2>
+                    <img src={logo} className="cursor-pointer" onClick={() => navigate('/')} />
+                    {/*<div className="flex flex-col justify-center items-center p-2 rounded-2xl w-fit bg-[#008000] outline-1 outline-mabi-border cursor-pointer" onClick={() => navigate('/')}>
+                        <h2 className="text-2xl italic font-bold text-[#FFF]">Fashionogi Archive</h2>
                         <h5 className="italic text-sm text-[#FFD700]">Discover your Erinn Style</h5>
-                    </div>
+                    </div>*/}
                 </div>
                 <div className="right relative flex w-full gap-5 items-center justify-start h-22">
                     <button aria-label="Toggle Theme" onClick={toggleTheme}

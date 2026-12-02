@@ -6,6 +6,7 @@ from sqlalchemy import select, func, desc, delete
 from sqlalchemy.orm import Session, joinedload, selectinload
 from datetime import datetime, timedelta, timezone
 from database import get_db
+from routers.services.service_funcs import parse_rgb_to_hex
 
 import os
 import uuid
@@ -97,16 +98,29 @@ async def upload_submission(
             db.add(base_item)
             db.flush()
 
+        part_a_rgb, part_a_hex = parse_rgb_to_hex(eq.partA)
+        part_b_rgb, part_b_hex = parse_rgb_to_hex(eq.partB)
+        part_c_rgb, part_c_hex = parse_rgb_to_hex(eq.partC)
+        part_d_rgb, part_d_hex = parse_rgb_to_hex(eq.partD)
+        part_e_rgb, part_e_hex = parse_rgb_to_hex(eq.partE)
+        part_f_rgb, part_f_hex = parse_rgb_to_hex(eq.partF)
+
         sub_eq = models.SubmissionEquipment(
             submission_id = new_submission.id,
             base_equipment_id = base_item.id,
             dyeable = eq.dyeable,
-            part_a = eq.partA,
-            part_b = eq.partB,
-            part_c = eq.partC,
-            part_d = eq.partD,
-            part_e = eq.partE,
-            part_f = eq.partF
+            part_a = part_a_hex,
+            part_a_rgb = part_a_rgb,
+            part_b = part_b_hex,
+            part_b_rgb = part_b_rgb,
+            part_c = part_c_hex,
+            part_c_rgb = part_c_rgb,
+            part_d = part_d_hex,
+            part_d_rgb = part_d_rgb,
+            part_e = part_e_hex,
+            part_e_rgb = part_e_rgb,
+            part_f = part_f_hex,
+            part_f_rgb = part_f_rgb,
         )
         db.add(sub_eq)
     
@@ -345,11 +359,17 @@ def get_submission(submission_id: int, db: Session = Depends(get_db), current_us
             'name': eq.base_item.name,
             'dyeable': eq.dyeable,
             'partA': eq.part_a,
+            'partA_RGB': eq.part_a_rgb,
             'partB': eq.part_b,
+            'partB_RGB': eq.part_b_rgb,
             'partC': eq.part_c,
+            'partC_RGB': eq.part_c_rgb,
             'partD': eq.part_d,
+            'partD_RGB': eq.part_d_rgb,
             'partE': eq.part_e,
+            'partE_RGB': eq.part_e_rgb,
             'partF': eq.part_f,
+            'partF_RGB': eq.part_f_rgb,
         })
 
     if not current_user or current_user.id != sub.user_id:
@@ -414,12 +434,12 @@ def get_submission_to_edit(id: int, db: Session = Depends(get_db), current_user:
             'slot': eq.base_item.slot,
             'name': eq.base_item.name,
             'dyeable': eq.dyeable,
-            'partA': eq.part_a,
-            'partB': eq.part_b,
-            'partC': eq.part_c,
-            'partD': eq.part_d,
-            'partE': eq.part_e,
-            'partF': eq.part_f,
+            'partA': eq.part_a_rgb,
+            'partB': eq.part_b_rgb,
+            'partC': eq.part_c_rgb,
+            'partD': eq.part_d_rgb,
+            'partE': eq.part_e_rgb,
+            'partF': eq.part_f_rgb,
         })
 
     return {
@@ -497,17 +517,30 @@ def update_submission(
                 base_item = models.BaseEquipment(name = eq.name, slot = eq.slot)
                 db.add(base_item)
                 db.flush()
-            
+
+            part_a_rgb, part_a_hex = parse_rgb_to_hex(eq.partA)
+            part_b_rgb, part_b_hex = parse_rgb_to_hex(eq.partB)
+            part_c_rgb, part_c_hex = parse_rgb_to_hex(eq.partC)
+            part_d_rgb, part_d_hex = parse_rgb_to_hex(eq.partD)
+            part_e_rgb, part_e_hex = parse_rgb_to_hex(eq.partE)
+            part_f_rgb, part_f_hex = parse_rgb_to_hex(eq.partF)
+
             sub_eq = models.SubmissionEquipment(
                 submission_id = sub.id,
                 base_equipment_id = base_item.id,
                 dyeable = eq.dyeable,
-                part_a = eq.partA,
-                part_b = eq.partB,
-                part_c = eq.partC,
-                part_d = eq.partD,
-                part_e = eq.partE,
-                part_f = eq.partF
+                part_a = part_a_hex,
+                part_a_rgb = part_a_rgb,
+                part_b = part_b_hex,
+                part_b_rgb = part_b_rgb,
+                part_c = part_c_hex,
+                part_c_rgb = part_c_rgb,
+                part_d = part_d_hex,
+                part_d_rgb = part_d_rgb,
+                part_e = part_e_hex,
+                part_e_rgb = part_e_rgb,
+                part_f = part_f_hex,
+                part_f_rgb = part_f_rgb,
             )
             db.add(sub_eq)
 

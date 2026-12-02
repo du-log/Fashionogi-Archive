@@ -208,11 +208,17 @@ class SubmissionEquipment(Base):
 
     dyeable: Mapped[bool] = mapped_column(Boolean, default = True, nullable = False)
     part_a: Mapped[Optional[str]] = mapped_column(String(7), nullable = True)
+    part_a_rgb: Mapped[Optional[str]] = mapped_column(String(13), nullable = True)
     part_b: Mapped[Optional[str]] = mapped_column(String(7), nullable = True)
+    part_b_rgb: Mapped[Optional[str]] = mapped_column(String(13), nullable = True)
     part_c: Mapped[Optional[str]] = mapped_column(String(7), nullable = True)
+    part_c_rgb: Mapped[Optional[str]] = mapped_column(String(13), nullable = True)
     part_d: Mapped[Optional[str]] = mapped_column(String(7), nullable = True)
+    part_d_rgb: Mapped[Optional[str]] = mapped_column(String(13), nullable = True)
     part_e: Mapped[Optional[str]] = mapped_column(String(7), nullable = True)
+    part_e_rgb: Mapped[Optional[str]] = mapped_column(String(13), nullable = True)
     part_f: Mapped[Optional[str]] = mapped_column(String(7), nullable = True)
+    part_f_rgb: Mapped[Optional[str]] = mapped_column(String(13), nullable = True)
 
     submission: Mapped["Submission"] = relationship("Submission", back_populates = "equipment")
     base_item: Mapped["BaseEquipment"] = relationship("BaseEquipment", back_populates = "submission_instances")
