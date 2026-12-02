@@ -197,18 +197,9 @@ function SubmissionPage() {
                             </div>
                             <div className="flex flex-col gap-3 w-full py-2">
                                 <h2 className="text-lg font-bold">Equipment</h2>
-                                <div className="flex flex-wrap gap-3">
+                                <div className="flex flex-col gap-3">
                                     {submission.equipment.map((item) => (
-                                        <div key={item.name} className="flex flex-col gap-2 py-2 px-4 outline outline-mabi-border bg-mabi-green/50">
-                                            <h5 className="text-xs text-mabi-text-muted">{item.slot}</h5>
-                                            <h4 className="text-md">{item.name}</h4>
-                                            {!item.dyeable && (
-                                                <h5 className="text-sm outline outline-mabi-border outline-offset-1 w-fit">Not Dyeable</h5>
-                                            )}
-                                            {item.dyeable && (
-                                                <EquipItemCard item={item} />
-                                            )}
-                                        </div>
+                                        <EquipItemCard key={item.name} item={item} />
                                     ))}
                                 </div>
                             </div>
