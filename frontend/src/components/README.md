@@ -13,9 +13,11 @@ components/
 │   └── TagsComboBox.tsx            // ComboBox component for tags (Used for tag searching/filter)
 ├── navbartop/
 │   ├── Navigation.tsx              // Fixed navbar at the top of the page
+│   ├── Notifications.tsx           // Component that holds the notifications window and bell icon/button
 │   ├── SearchBarComboBox.tsx       // Absoluted search bar that's under the UserCollapse component
 │   └── UserCollapse.tsx            // Shows the login/signup buttons or the active user with a dropdown for options
 ├── news/
+│   ├── ArticleCreate.tsx           // Component for making new articles, used to be in NewsPage but I separated it and provided a preview
 │   ├── ArticlePage.tsx             // The news article component
 │   ├── NewsCard.tsx                // The card-looking component found in the news page (Need to fix this)
 │   ├── NewsPage.tsx                // Page component for showing all the news articles
@@ -46,7 +48,7 @@ components/
 │   ├── LoginPage.tsx               // The login page component
 │   ├── NewDashboard.tsx            // The current dashboard component (Should've renamed it to Dashboard.tsx but w/e)
 │   ├── OAuthAccounts.tsx           // Component used in the settings, specifically for OAuth handling
-│   ├── OAuthLoginAndRecovery.tsx   // Component used in login page for OAuth logins and password recovery w/ code
+│   ├── PasswordRecovery.tsx        // Component used for the standalone password recovery page
 │   ├── PwChangeForm.tsx            // Ugly ass password changing form
 │   ├── RecoveryCodeGen.tsx         // Component used in settings page, handles the recovery code (re)generation
 │   ├── SignUpPage.tsx              // The sign up page component
@@ -58,5 +60,6 @@ components/
 ├── Home.tsx                        // Home page component, idk I didn't feel like grouping it anywhere
 ├── Layout.tsx                      // Component for handling the page layout and the theme function
 ├── README.md (this)                // What you're looking at right now
+├── ToastContainer.tsx              // Container component placed inside layout, used for displaying toast notifications
 ├── UsersList.tsx                   // Page for just listing all of the active registered user accounts on the site
 ```
