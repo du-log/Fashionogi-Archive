@@ -11,7 +11,7 @@ from alembic import context
 from config import SQLALCHEMY_DATABASE_URL_PROD
 
 from database import Base
-#import models
+import models
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 sys.path.insert(0, os.path.join(BASE_DIR, 'backend'))
