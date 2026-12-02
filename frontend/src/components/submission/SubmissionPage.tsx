@@ -8,16 +8,22 @@ import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import type { NameplateUser } from "../user/UserProfile";
 
-type EquipmentDetail = {
+export type EquipmentDetail = {
     name: string,
     slot: string,
     dyeable: boolean,
     partA: string,
+    partA_RGB: string,
     partB: string,
+    partB_RGB: string,
     partC: string,
+    partC_RGB: string,
     partD: string,
+    partD_RGB: string,
     partE: string,
+    partE_RGB: string,
     partF: string
+    partF_RGB: string,
 }
 
 type SubmissionDetail = {

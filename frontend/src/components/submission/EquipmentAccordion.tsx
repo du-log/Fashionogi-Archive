@@ -18,10 +18,8 @@ function EquipmentAccordion({title, slotKey, data, onChange} : EquipmentAccordio
         return (
             <div className="flex items-center gap-3 w-full">
                 <label htmlFor="hex" className="text-sm">{partLabel}</label>
-                <input id="hex" type="text" maxLength={7} placeholder="Ex: #FFFFFF" value={value} onChange={(e) => onChange(slotKey, partKey, e.target.value)} disabled={!data.dyeable}
-                className="w-full p-1 bg-mabi-border rounded-sm text-sm text-mabi-text uppercase disabled:opacity-50" />
-                <div className="w-4 h-4 rounded-full outline outline-mabi-border-heavy flex-shrink-0 transition-colors"
-                style={{backgroundColor: value.length === 7 ? value : 'transparent'}} />
+                <input id="hex" type="text" maxLength={13} placeholder="Ex: 255, 255, 255" value={value} onChange={(e) => onChange(slotKey, partKey, e.target.value)} disabled={!data.dyeable}
+                className="w-full p-1 bg-mabi-border rounded-sm text-sm text-mabi-text disabled:opacity-50" />
             </div>
         )
     }
