@@ -4,3 +4,4 @@ ignore = ["E501", "E712", "E402"]
 
 [lint.per-file-ignores]
 "alembic/versions/*.py" = ["F401"]
+"alembic/env.py" = ["F401"]

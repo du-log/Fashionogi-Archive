@@ -82,10 +82,10 @@ def parse_rgb_to_hex(rgb_str: str | None) -> tuple[str | None, str | None]:
     try:
         r,g,b = (int(p) for p in parts)
     except ValueError:
-        raise HTTPException(status_code = 400, detail = f'RGB values must be integers')
+        raise HTTPException(status_code = 400, detail = 'RGB values must be integers')
 
     if not all(0 <= 255 for val in (r, g, b)):
-        raise HTTPException(status_code = 400, detail = f'RGB values must be between 0 and 255')
+        raise HTTPException(status_code = 400, detail = 'RGB values must be between 0 and 255')
 
     rgb = f'{r}, {g}, {b}'
     hex_code = f'#{r:02X}{g:02X}{b:02X}'
