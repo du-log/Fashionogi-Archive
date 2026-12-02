@@ -1,64 +1,42 @@
 import type { EquipmentDetail } from "./SubmissionPage";
 
+function DyeBox(hex_part: string, rgb_part: string, part: string) {
+    return (
+        <div className="relative flex flex-col outline-1 outline-mabi-border-heavy bg-mabi-surface items-center w-35 gap-0.5 py-0.5">
+            <p className="text-xs absolute top-0 left-1 text-mabi-text-muted">{part}</p>
+            <div className="flex gap-1 items-center justify-center">
+                <p className="text-sm">{hex_part.toUpperCase()}</p>
+                <div className="w-4 h-4 rounded-full outline-1 outline-mabi-border-heavy" style={{backgroundColor: hex_part}} />
+            </div>
+            <div className="border-y-1 w-full border-mabi-border" />
+            <p className="text-sm text-center">RGB: {rgb_part}</p>
+        </div>
+    )
+}
+
 export default function EquipDyeCard( {item} : {item: EquipmentDetail}) {
     return (
-        <div className="flex flex-col">
-            <div className="grid grid-cols-3 place-items-center">
+        <div className="flex flex-col text-mabi-text gap-2">
+            <div className={`grid grid-cols-1 gap-2 place-items-center w-fit ${((item.partA && item.partB) || (item.partB && item.partC) || (item.partA && item.partC)) && 'grid-cols-2'} ${(item.partA && item.partB && item.partC) && 'grid-cols-3'}`}>
                 {item.partA && item.partA_RGB && (
-                    <div className="flex flex-col">
-                        <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                            <p>A: {item.partA.toUpperCase()}</p>
-                            <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partA}} />
-                        </div>
-                        <p>{item.partA_RGB}</p>
-                    </div>
+                    DyeBox(item.partA, item.partA_RGB, 'A')
                 )}
                 {item.partB && item.partB_RGB && (
-                    <div className="flex flex-col">
-                        <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                            <p>B: {item.partB.toUpperCase()}</p>
-                            <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partB}} />
-                        </div>
-                        <p>{item.partB_RGB}</p>
-                    </div>
+                    DyeBox(item.partB, item.partB_RGB, 'B')
                 )}
                 {item.partC && item.partC_RGB && (
-                    <div className="flex flex-col">
-                        <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                            <p>C: {item.partC.toUpperCase()}</p>
-                            <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partC}} />
-                        </div>
-                        <p>{item.partC_RGB}</p>
-                    </div>
+                    DyeBox(item.partC, item.partC_RGB, 'C')
                 )}
             </div>
-            <div className="grid grid-cols-3 place-items-center">
+            <div className={`grid grid-cols-1 gap-2 place-items-center ${(item.partD && item.partE) || (item.partE && item.partF) || (item.partD && item.partF) && 'grid-cols-2'} ${(item.partD && item.partE && item.partF) && 'grid-cols-3'}`}>
                 {item.partD && item.partD_RGB && (
-                    <div className="flex flex-col">
-                        <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                            <p>D: {item.partD.toUpperCase()}</p>
-                            <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partD}} />
-                        </div>
-                        <p>{item.partD_RGB}</p>
-                    </div>
+                    DyeBox(item.partD, item.partD_RGB, 'D')
                 )}
                 {item.partE && item.partE_RGB && (
-                    <div className="flex flex-col">
-                        <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                            <p>E: {item.partE.toUpperCase()}</p>
-                            <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partE}} />
-                        </div>
-                        <p>{item.partE_RGB}</p>
-                    </div>
+                    DyeBox(item.partE, item.partE_RGB, 'E')
                 )}
                 {item.partF && item.partF_RGB && (
-                    <div className="flex flex-col">
-                        <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                            <p>F: {item.partF.toUpperCase()}</p>
-                            <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partF}} />
-                        </div>
-                        <p>{item.partF_RGB}</p>
-                    </div>
+                    DyeBox(item.partF, item.partF_RGB, 'F')
                 )}
             </div>
         </div>

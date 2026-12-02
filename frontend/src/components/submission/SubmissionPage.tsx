@@ -7,6 +7,7 @@ import Markdown from "react-markdown";
 import remarkBreaks from "remark-breaks";
 import remarkGfm from "remark-gfm";
 import type { NameplateUser } from "../user/UserProfile";
+import EquipItemCard from "./EquipItemCard";
 
 export type EquipmentDetail = {
     name: string,
@@ -196,59 +197,9 @@ function SubmissionPage() {
                             </div>
                             <div className="flex flex-col gap-3 w-full py-2">
                                 <h2 className="text-lg font-bold">Equipment</h2>
-                                <div className="flex flex-wrap gap-3">
+                                <div className="flex flex-col gap-3">
                                     {submission.equipment.map((item) => (
-                                        <div key={item.name} className="flex flex-col gap-2 py-2 px-4 outline outline-mabi-border bg-mabi-green/50">
-                                            <h5 className="text-xs text-mabi-text-muted">{item.slot}</h5>
-                                            <h4 className="text-md">{item.name}</h4>
-                                            {!item.dyeable && (
-                                                <h5 className="text-sm outline outline-mabi-border outline-offset-1 w-fit">Not Dyeable</h5>
-                                            )}
-                                            {item.dyeable && (
-                                                <>
-                                                    <div className="flex gap-2 text-sm">
-                                                        {item.partA && (
-                                                            <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                                                                <p>A: {item.partA.toUpperCase()}</p>
-                                                                <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partA}} />
-                                                            </div>
-                                                        )}
-                                                        {item.partB && (
-                                                            <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                                                                <p>B: {item.partB.toUpperCase()}</p>
-                                                                <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partB}} />
-                                                            </div>
-                                                        )}
-                                                        {item.partC && (
-                                                            <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                                                                <p>C: {item.partC.toUpperCase()}</p>
-                                                                <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partC}} />
-                                                                </div>
-                                                        )}
-                                                    </div>
-                                                    <div className="flex gap-2 text-sm">
-                                                        {item.partD && (
-                                                            <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                                                                <p>D: {item.partD.toUpperCase()}</p>
-                                                                <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partD}} />
-                                                            </div>
-                                                        )}
-                                                        {item.partE && (
-                                                            <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                                                                <p>E: {item.partE.toUpperCase()}</p>
-                                                                <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partE}} />
-                                                            </div>
-                                                        )}
-                                                        {item.partF && (
-                                                            <div className="flex gap-3 outline outline-mabi-border outline-offset-1 items-center">
-                                                                <p>F: {item.partF.toUpperCase()}</p>
-                                                                <div className="w-4 h-4 rounded-full" style={{backgroundColor: item.partF}} />
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                </>
-                                            )}
-                                        </div>
+                                        <EquipItemCard key={item.name} item={item} />
                                     ))}
                                 </div>
                             </div>
