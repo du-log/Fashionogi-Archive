@@ -4,6 +4,7 @@ import { useSearchParams } from "react-router-dom";
 import TagsComboBox from "./TagsComboBox";
 import { SUBS_URL } from "../../utilities/MiscUtility";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import EquipmentComboBox from "./EquipComboBox";
 
 export type GalleryItem = {
     id: number,
@@ -44,6 +45,16 @@ function Gallery() {
     const [title, setTitle] = useState<string>('');
     const [username, setUsername] = useState<string>('');
     const [tag, setTag] = useState<string>('');
+
+    const [headgear, setHeadgear] = useState<string>('');
+    const [body, setBody] = useState<string>('');
+    const [gloves, setGloves] = useState<string>('');
+    const [shoes, setShoes] = useState<string>('');
+    const [back, setBack] = useState<string>('');
+    const [tail, setTail] = useState<string>('');
+    const [face, setFace] = useState<string>('');
+    const [accessory, setAccessory] = useState<string>('');
+
     const [searchParams, setSearchParams] = useSearchParams();
     const [totalItems, setTotalItems] = useState<number>(0);
 
@@ -86,6 +97,15 @@ function Gallery() {
         if (race) params.append("race", race);
         if (sortBy && sortBy !== 'newest') params.append("sortBy", sortBy);
 
+        if (headgear) params.append('headgear', headgear);
+        if (body) params.append('body', body);
+        if (gloves) params.append('gloves', gloves);
+        if (shoes) params.append('shoes', shoes);
+        if (back) params.append('back', back);
+        if (tail) params.append('tail', tail);
+        if (face) params.append('face', face);
+        if (accessory) params.append('accessory', accessory);
+
         params.set('page', '1');
 
         setSearchParams(params);
@@ -101,6 +121,14 @@ function Gallery() {
         setGender('');
         setRace('');
         setSortBy('newest');
+        setHeadgear('');
+        setBody('');
+        setGloves('');
+        setShoes('');
+        setBack('');
+        setTail('');
+        setFace('');
+        setAccessory('');
         setSearchParams({});
 
         fetchGallery('');
@@ -119,6 +147,15 @@ function Gallery() {
             setRace(searchParams.get('race') || '');
             setSortBy(searchParams.get('sortBy') || 'newest');
 
+            setHeadgear(searchParams.get('headgear') || '');
+            setBody(searchParams.get('body') || '');
+            setGloves(searchParams.get('gloves') || '');
+            setShoes(searchParams.get('shoes') || '');
+            setBack(searchParams.get('back') || '');
+            setTail(searchParams.get('tail') || '');
+            setFace(searchParams.get('face') || '');
+            setAccessory(searchParams.get('accessory') || '');
+
             fetchGallery(queryString);
             setPageLoading(false);
         }, 50);
@@ -131,41 +168,82 @@ function Gallery() {
             <title>Gallery | Fashionogi Archive</title>
             <div className="flex flex-col items-center w-full min-h-[50vh] px-[10%] py-10">
                 <form method="GET" onSubmit={applyFiltersHandler} className="flex flex-col w-fit p-5 outline-3 outline-mabi-border bg-mabi-surface-muted z-10">
-                    <div className="grid grid-cols-4 py-5 w-full sm:text-md xl:text-lg items-center place-items-start">
-                        <h1 className="font-bold">Search By:</h1>
-                        <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Title" />
-                        <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Username" />
-                        <TagsComboBox tag={tag} setTag={setTag} />
+                    <div className="w-full flex flex-col">
+                        <h1 className="font-bold">Search</h1>
+                        <div className="grid grid-cols-3 pb-5 gap-2 w-fit place-items-start text-sm">
+                            <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Title" />
+                            <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Username" />
+                            <TagsComboBox tag={tag} setTag={setTag} />
+                        </div>
                     </div>
-                    <div className="grid grid-cols-4 py-5 w-full sm:text-md xl:text-lg items-center place-items-start">
-                        <h1 className="font-bold">Filter By:</h1>
-                        <div className="flex gap-2 items-center">
-                            <label htmlFor="gender">Gender</label>
-                            <select id="gender" value={gender} onChange={(e) => setGender(e.target.value)} 
-                            className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy">
-                                <option value="">All</option>
-                                <option value="female">Female</option>
-                                <option value="male">Male</option>
-                            </select>
+                    <div className="w-full flex flex-col">
+                        <h1 className="font-bold">Filters</h1>
+                        <div className="grid grid-cols-3 gap-2 pb-5 w-fit place-items-start text-sm">
+                            <div className="flex gap-2 items-center">
+                                <label htmlFor="gender">Gender</label>
+                                <select id="gender" value={gender} onChange={(e) => setGender(e.target.value)} 
+                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-sm">
+                                    <option value="">All</option>
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                </select>
+                            </div>
+                            <div className="flex gap-2 items-center">
+                                <label htmlFor="race">Race</label>
+                                <select id="race" value={race} onChange={(e) => setRace(e.target.value)} 
+                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-sm">
+                                    <option value="">All</option>
+                                    <option value="elf">Elf</option>
+                                    <option value="human">Human</option>
+                                    <option value="giant">Giant</option>
+                                </select>
+                            </div>
+                            <div className="flex gap-2 items-center">
+                                <label htmlFor="sort">Sort By</label>
+                                <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
+                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-sm">
+                                    <option value="newest">Newest</option>
+                                    <option value="oldest">Oldest</option>
+                                    <option value="favorites">Favorites</option>
+                                </select>
+                            </div>
                         </div>
-                        <div className="flex gap-2 items-center">
-                            <label htmlFor="race">Race</label>
-                            <select id="race" value={race} onChange={(e) => setRace(e.target.value)} 
-                            className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy">
-                                <option value="">All</option>
-                                <option value="elf">Elf</option>
-                                <option value="human">Human</option>
-                                <option value="giant">Giant</option>
-                            </select>
-                        </div>
-                        <div className="flex gap-2 items-center">
-                            <label htmlFor="sort">Sort By</label>
-                            <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
-                            className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy">
-                                <option value="newest">Newest</option>
-                                <option value="oldest">Oldest</option>
-                                <option value="favorites">Favorites</option>
-                            </select>
+                    </div>
+                    <div className="w-full flex flex-col">
+                        <h1 className="font-bold">Equipment Search</h1>
+                        <div className="grid grid-cols-4 gap-2 pb-5 w-fit place-items-start text-sm">
+                            <div className="flex flex-col">
+                                <p>Headgear:</p>
+                                <EquipmentComboBox slot={'headgear'} value={headgear} setValue={setHeadgear} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Body:</p>
+                                <EquipmentComboBox slot={'body'} value={body} setValue={setBody} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Gloves:</p>
+                                <EquipmentComboBox slot={'gloves'} value={gloves} setValue={setGloves} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Shoes:</p>
+                                <EquipmentComboBox slot={'shoes'} value={shoes} setValue={setShoes} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Back:</p>
+                                <EquipmentComboBox slot={'back'} value={back} setValue={setBack} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Tail:</p>
+                                <EquipmentComboBox slot={'tail'} value={tail} setValue={setTail} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Face:</p>
+                                <EquipmentComboBox slot={'face'} value={face} setValue={setFace} />
+                            </div>
+                            <div className="flex flex-col">
+                                <p>Accessory:</p>
+                                <EquipmentComboBox slot={'accessory'} value={accessory} setValue={setAccessory} />
+                            </div>
                         </div>
                     </div>
                     <div className="flex justify-center w-full pt-3 border-t-1 border-mabi-border-heavy gap-3">
