@@ -241,6 +241,7 @@ def get_submission_gallery(
     tag: Optional[str] = None,
     gender: Optional[str] = None,
     race: Optional[str] = None,
+    equipment: Optional[str] = None,
     sort_by: str = Query('newest', alias='sortBy'),
     page: int = Query(1, ge = 1),
     limit: int = Query(15, ge = 1, le = 50),
@@ -273,6 +274,13 @@ def get_submission_gallery(
     
     if race:
         stmt = stmt.where(models.Submission.race == race)
+
+    if equipment:
+        stmt = stmt.where(models.Submission.equipment.any(
+            models.SubmissionEquipment.base_item.has(
+                models.BaseEquipment.name.ilike(f'{equipment}')
+            )
+        ))
 
     if sort_by == 'oldest':
         stmt = stmt.order_by(models.Submission.created_at.asc())
