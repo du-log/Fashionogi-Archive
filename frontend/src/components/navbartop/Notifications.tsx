@@ -98,7 +98,7 @@ export default function Notifications() {
                                     {notif.type === 'submission_rejected' && (
                                         <Link key={notif.type} to={`/account/dashboard`} className="p-2 hover:bg-mabi-surface text-mabi-text" onClick={() => setOpen(false)}>{notif.message}</Link>
                                     )}
-                                    {notif.type !== 'title_unlocked' && (
+                                    {notif.type === 'title_unlocked' && (
                                         <Link key={notif.type} to={'/account/dashboard'} className="p-2 hover:bg-mabi-surface text-mabi-text" onClick={() => setOpen(false)}>{notif.message}</Link>
                                     )}
                                 </>
