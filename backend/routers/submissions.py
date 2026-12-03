@@ -2,7 +2,7 @@ from fastapi import APIRouter, File, UploadFile, Form, Depends, HTTPException, Q
 from botocore.config import Config
 from pydantic import BaseModel
 from typing import List, Optional
-from sqlalchemy import select, func, desc, delete
+from sqlalchemy import and_, select, func, desc, delete
 from sqlalchemy.orm import Session, joinedload, selectinload
 from datetime import datetime, timedelta, timezone
 from database import get_db
@@ -241,7 +241,14 @@ def get_submission_gallery(
     tag: Optional[str] = None,
     gender: Optional[str] = None,
     race: Optional[str] = None,
-    equipment: Optional[str] = None,
+    headgear: Optional[str] = None,
+    body: Optional[str] = None,
+    gloves: Optional[str] = None,
+    shoes: Optional[str] = None,
+    back: Optional[str] = None,
+    tail: Optional[str] = None,
+    face: Optional[str] = None,
+    accesory: Optional[str] = None,
     sort_by: str = Query('newest', alias='sortBy'),
     page: int = Query(1, ge = 1),
     limit: int = Query(15, ge = 1, le = 50),
@@ -275,12 +282,85 @@ def get_submission_gallery(
     if race:
         stmt = stmt.where(models.Submission.race == race)
 
-    if equipment:
+    if headgear:
         stmt = stmt.where(models.Submission.equipment.any(
             models.SubmissionEquipment.base_item.has(
-                models.BaseEquipment.name.ilike(f'{equipment}')
+                and_(
+                    models.BaseEquipment.slot == 'headgear',
+                    models.BaseEquipment.name.ilike(f'{headgear}')
+                )
             )
         ))
+
+    if body:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'body',
+                        models.BaseEquipment.name.ilike(f'{body}')
+                    )
+                )
+            ))
+
+    if gloves:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'gloves',
+                        models.BaseEquipment.name.ilike(f'{gloves}')
+                    )
+                )
+            ))
+
+    if shoes:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'shoes',
+                        models.BaseEquipment.name.ilike(f'{shoes}')
+                    )
+                )
+            ))
+
+    if back:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'back',
+                        models.BaseEquipment.name.ilike(f'{back}')
+                    )
+                )
+            ))
+
+    if tail:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'tail',
+                        models.BaseEquipment.name.ilike(f'{tail}')
+                    )
+                )
+            ))
+
+    if face:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'face',
+                        models.BaseEquipment.name.ilike(f'{face}')
+                    )
+                )
+            ))
+
+    if accesory:
+            stmt = stmt.where(models.Submission.equipment.any(
+                models.SubmissionEquipment.base_item.has(
+                    and_(
+                        models.BaseEquipment.slot == 'accessory',
+                        models.BaseEquipment.name.ilike(f'{accesory}')
+                    )
+                )
+            ))
 
     if sort_by == 'oldest':
         stmt = stmt.order_by(models.Submission.created_at.asc())
