@@ -37,6 +37,7 @@ type AuthContextType = {
     isLoading: boolean,
     checkSession: () => Promise<void>,
     checkSessionSoft: () => Promise<void>,
+    softLoading: boolean
 }
 
 export const AuthContext = createContext<AuthContextType | null>(null);

@@ -79,7 +79,7 @@ export default function Notifications() {
                 {user && user.notif_amt > 0 && !listOpen && (
                     <div className="absolute top-0.5 right-0.5 rounded-full w-2.5 h-2.5 bg-mabi-gold"></div>
                 )}
-                {user && user.is_admin && user.pending_amt && user.pending_amt > 0 && (
+                {user && user.is_admin && (user.pending_amt ?? 0) > 0 && (
                     <div className="absolute bottom-0.5 right-0.5 rounded-full w-2.5 h-2.5 bg-mabi-green"></div>
                 )}
             </div>
