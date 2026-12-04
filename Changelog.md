@@ -1,5 +1,23 @@
 # Changelog
 
+## 12/4/2026
+Equipment searching and changes to how part colors are entered.
+
+- Added deep equipment searching and querying links for individual items on style pages.
+  - On the gallery, there will be 8 ComboBoxes for respective slots. Filtering equipment with multiple slots will only result in styles that contain all x items searched.
+    - Example: Searching for Abaddon Sovereign Horns (M) and Special Death Herald Outfit(M) will only show the style titled "Celestial" and nothing else.
+  - On style pages, the name of each item in the equipment list will also link back to the gallery with a specific query for styles containing that item.
+
+- Modified how the colors for item parts are stored.
+  - Originally, I was intending for users to input the hex code for each color. This was kind of a mistake on my part, and I forgot to factor in the Auction House.
+  - Now, I have it only take in the RGB values for that part's color.
+    - What will now happen when uploading/editing a style is upon submitting, the full RGB string gets parsed on the backend and translated into the hex code. Then, both the RGB and hex code strings get saved to respective fields.
+  - On the style page, each item's filled parts will now show both the hex code and RGB strings. With that, you can search the RGB in the Auction House, or find the hex code from a shop seller.
+
+- Modified the filter container in the gallery to try and better fit all of the filters.
+  - Text is now set to Tailwind xs size for the input and comboboxes, filter headers are still Tailwind md size.
+  - May or may not make the equipment search collapsible if space is still a concern. Could also consider making it a separate thing that hides on the side of the screen. Right now, I think it's fine.
+
 ## 11/30/2026
 Trying to add CI pipeline for the repository to protect myself from stupid errors and stop pushing broken builds.
 

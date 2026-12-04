@@ -62,7 +62,7 @@ function TagsComboBox ( {tag, setTag} :  ComboBoxProps) {
     }, [setTag]);
 
     return (
-        <div className="relative w-30 text-mabi-text">
+        <div className="relative w-30 text-mabi-text text-xs">
             <input type="text" value={tag} onChange={(e) => setTag(e.target.value)} placeholder="Tag" 
             className="w-full p-1 outline-1 outline-mabi-border-heavy bg-mabi-surface" />
 
