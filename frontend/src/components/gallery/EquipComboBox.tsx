@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { MISC_URL } from "../../utilities/MiscUtility";
+import { useLocation } from "react-router-dom";
 
 type Equipment = {
     id: number,
@@ -17,6 +18,7 @@ function EquipmentComboBox ( {slot, value, setValue} : ComboBoxProps ) {
     const [isOpen, setOpen] = useState<boolean>(false);
     const skipSearch = useRef<boolean>(false);
     const menuRef = useRef<HTMLUListElement | null>(null);
+    const location = useLocation();
 
     useEffect(() => {
         if (skipSearch.current) {
@@ -30,7 +32,13 @@ function EquipmentComboBox ( {slot, value, setValue} : ComboBoxProps ) {
                     const res = await fetch(`${MISC_URL}/equipment?q=${value}&slot=${slot}`);
                     const data = await res.json();
                     setResults(data);
-                    setOpen(true);
+                    const urlParam = new URLSearchParams(location.search);
+                    const slotFromUrl = urlParam.get(`${slot}`)
+                    if(value.length >= 3 && value !== slotFromUrl) {
+                        setOpen(true);
+                    } else {
+                        setOpen(false);
+                    }
                 } catch (err) {
                     console.error("Search failed", err);
                 }
@@ -39,7 +47,7 @@ function EquipmentComboBox ( {slot, value, setValue} : ComboBoxProps ) {
             }
         }, 200);
         return () => clearTimeout(timerDebounce);
-    }, [value, slot])
+    }, [value, slot, location])
 
     useEffect(() => {
         const outsideClickHandle = (event: MouseEvent) => {
@@ -47,16 +55,17 @@ function EquipmentComboBox ( {slot, value, setValue} : ComboBoxProps ) {
             const target = event.target;
             if (target instanceof Node && !menuRef.current.contains(target)) {
                 skipSearch.current = true;
+                setValue('');
                 setOpen(false);
             }
         }
         document.addEventListener('mousedown', outsideClickHandle);
         return () => document.removeEventListener('mousedown', outsideClickHandle);
-    }, []);
+    }, [setValue]);
 
     return (
-        <div className="relative w-30 text-mabi-text">
-            <input type="text" value={value} onChange={(e) => setValue(e.target.value)} placeholder="Item name..." 
+        <div className="relative w-30 text-mabi-text text-xs">
+            <input type="text" value={value} onChange={(e) => setValue(e.target.value)} placeholder={`${slot}`} 
             className="w-full p-1 outline-1 outline-mabi-border-heavy rounded bg-mabi-surface" />
 
             {isOpen && results.length > 0 && (

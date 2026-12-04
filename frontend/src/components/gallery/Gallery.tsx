@@ -164,25 +164,25 @@ function Gallery() {
     }, [fetchGallery, searchParams]);
 
     return (
-        <div className={`flex flex-col items-center w-full min-h-[69vh] px-[10%] xl:px-[20%] py-10 text-mabi-text transition-opacity duration-200 ease-in-out ${pageLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
+        <div className={`flex flex-col items-center w-full min-h-[69vh] px-[10%] xl:px-[20%] text-mabi-text transition-opacity duration-200 ease-in-out ${pageLoading ? "opacity-0 pointer-events-none" : "opacity-100"}`}>
             <title>Gallery | Fashionogi Archive</title>
             <div className="flex flex-col items-center w-full min-h-[50vh] px-[10%] py-10">
-                <form method="GET" onSubmit={applyFiltersHandler} className="flex flex-col w-fit p-5 outline-3 outline-mabi-border bg-mabi-surface-muted z-10">
-                    <div className="w-full flex flex-col">
+                <form method="GET" onSubmit={applyFiltersHandler} className="flex flex-col w-fit p-5 gap-5 outline-3 outline-mabi-border bg-mabi-surface-muted z-10">
+                    <div className="w-full flex flex-col gap-1">
                         <h1 className="font-bold">Search</h1>
-                        <div className="grid grid-cols-3 pb-5 gap-2 w-fit place-items-start text-sm">
+                        <div className="grid grid-cols-3 gap-2 w-full place-items-start text-xs">
                             <input type="text" value={title} onChange={(e) => setTitle(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Title" />
                             <input type="text" value={username} onChange={(e) => setUsername(e.target.value)} className="p-1 bg-mabi-surface w-30 outline-1 outline-mabi-border-heavy" placeholder="Username" />
                             <TagsComboBox tag={tag} setTag={setTag} />
                         </div>
                     </div>
-                    <div className="w-full flex flex-col">
+                    <div className="w-full flex flex-col gap-1">
                         <h1 className="font-bold">Filters</h1>
-                        <div className="grid grid-cols-3 gap-2 pb-5 w-fit place-items-start text-sm">
+                        <div className="grid grid-cols-3 gap-2 w-full place-items-start text-sm">
                             <div className="flex gap-2 items-center">
                                 <label htmlFor="gender">Gender</label>
                                 <select id="gender" value={gender} onChange={(e) => setGender(e.target.value)} 
-                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-sm">
+                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-xs">
                                     <option value="">All</option>
                                     <option value="female">Female</option>
                                     <option value="male">Male</option>
@@ -191,7 +191,7 @@ function Gallery() {
                             <div className="flex gap-2 items-center">
                                 <label htmlFor="race">Race</label>
                                 <select id="race" value={race} onChange={(e) => setRace(e.target.value)} 
-                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-sm">
+                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-xs">
                                     <option value="">All</option>
                                     <option value="elf">Elf</option>
                                     <option value="human">Human</option>
@@ -201,7 +201,7 @@ function Gallery() {
                             <div className="flex gap-2 items-center">
                                 <label htmlFor="sort">Sort By</label>
                                 <select id="sort" value={sortBy} onChange={(e) => setSortBy(e.target.value)}
-                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-sm">
+                                className="bg-mabi-surface p-1 outline-1 outline-mabi-border-heavy text-xs">
                                     <option value="newest">Newest</option>
                                     <option value="oldest">Oldest</option>
                                     <option value="favorites">Favorites</option>
@@ -209,44 +209,44 @@ function Gallery() {
                             </div>
                         </div>
                     </div>
-                    <div className="w-full flex flex-col">
+                    <div className="w-full flex flex-col gap-1">
                         <h1 className="font-bold">Equipment Search</h1>
-                        <div className="grid grid-cols-4 gap-2 pb-5 w-fit place-items-start text-sm">
+                        <div className="grid grid-cols-4 gap-2 w-fit place-items-start text-sm">
                             <div className="flex flex-col">
-                                <p>Headgear:</p>
+                                {/*<p>Headgear:</p>*/}
                                 <EquipmentComboBox slot={'headgear'} value={headgear} setValue={setHeadgear} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Body:</p>
+                                {/*<p>Body:</p>*/}
                                 <EquipmentComboBox slot={'body'} value={body} setValue={setBody} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Gloves:</p>
+                                {/*<p>Gloves:</p>*/}
                                 <EquipmentComboBox slot={'gloves'} value={gloves} setValue={setGloves} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Shoes:</p>
+                                {/*<p>Shoes:</p>*/}
                                 <EquipmentComboBox slot={'shoes'} value={shoes} setValue={setShoes} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Back:</p>
+                                {/*<p>Back:</p>*/}
                                 <EquipmentComboBox slot={'back'} value={back} setValue={setBack} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Tail:</p>
+                                {/*<p>Tail:</p>*/}
                                 <EquipmentComboBox slot={'tail'} value={tail} setValue={setTail} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Face:</p>
+                                {/*<p>Face:</p>*/}
                                 <EquipmentComboBox slot={'face'} value={face} setValue={setFace} />
                             </div>
                             <div className="flex flex-col">
-                                <p>Accessory:</p>
+                                {/*<p>Accessory:</p>*/}
                                 <EquipmentComboBox slot={'accessory'} value={accessory} setValue={setAccessory} />
                             </div>
                         </div>
                     </div>
-                    <div className="flex justify-center w-full pt-3 border-t-1 border-mabi-border-heavy gap-3">
+                    <div className="flex justify-center w-full pt-5 border-t-1 border-mabi-border-heavy gap-3">
                         <button type="submit" className="btn btn-success btn-soft">Apply Filters</button>
                         <button type="button" onClick={resetFiltersHandler} className="btn btn-error btn-soft">Reset Filters</button>
                     </div>

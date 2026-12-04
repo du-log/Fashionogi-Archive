@@ -132,7 +132,7 @@ function SubmissionPage() {
                 </div>
             )}
             {submission && (
-                <div className={`flex flex-col items-start w-full min-h-[86vh] gap-5 p-5 xl:px-[20%] mx-auto transition-opacity duration-200 ease-in-out ${isVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
+                <div className={`flex flex-col items-start w-full min-h-[69vh] gap-5 px-5 xl:px-[20%] mx-auto transition-opacity duration-200 ease-in-out ${isVisible ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
                     <div className="flex justify-between w-full">
                         <button className="cursor-pointer outline outline-mabi-border py-1 px-2 rounded bg-mabi-surface-muted hover:text-mabi-green sm:text-sm xl:text-md h-fit" onClick={() => navigate('/gallery')}>{'<-'} Gallery</button>
                         <div className="flex flex-col gap-2 items-end">

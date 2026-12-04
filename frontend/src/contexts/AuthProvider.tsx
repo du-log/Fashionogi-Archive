@@ -16,6 +16,7 @@ export default function AuthProvider( {children} : {children: ReactNode} ) {
     const [isAuth, setAuth] = useState<boolean>(false);
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setLoading] = useState<boolean>(true);
+    const [softLoading, setSoftLoading] = useState<boolean>(false);
 
     const checkSession = async () => {
         if (!window.location.href.match("settings")) setLoading(true);
@@ -35,6 +36,7 @@ export default function AuthProvider( {children} : {children: ReactNode} ) {
     }
 
     const checkSessionSoft = async () => {
+        setSoftLoading(true);
         try {
             const res = await api.get('/api/users/me');
             if (res) {
@@ -45,6 +47,8 @@ export default function AuthProvider( {children} : {children: ReactNode} ) {
             console.error('No session', err);
             setUser(null);
             setAuth(false);
+        } finally {
+            setSoftLoading(false);
         }
     }
 
@@ -126,7 +130,7 @@ export default function AuthProvider( {children} : {children: ReactNode} ) {
     }, [])
 
     return (
-        <AuthContext.Provider value={{ isAuth, user, login, logout, register, isLoading, checkSession, checkSessionSoft }}>
+        <AuthContext.Provider value={{ isAuth, user, login, logout, register, isLoading, checkSession, checkSessionSoft, softLoading }}>
             {children}
         </AuthContext.Provider>
     )

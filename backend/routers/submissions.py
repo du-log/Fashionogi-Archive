@@ -248,7 +248,7 @@ def get_submission_gallery(
     back: Optional[str] = None,
     tail: Optional[str] = None,
     face: Optional[str] = None,
-    accesory: Optional[str] = None,
+    accessory: Optional[str] = None,
     sort_by: str = Query('newest', alias='sortBy'),
     page: int = Query(1, ge = 1),
     limit: int = Query(15, ge = 1, le = 50),
@@ -352,12 +352,12 @@ def get_submission_gallery(
                 )
             ))
 
-    if accesory:
+    if accessory:
             stmt = stmt.where(models.Submission.equipment.any(
                 models.SubmissionEquipment.base_item.has(
                     and_(
                         models.BaseEquipment.slot == 'accessory',
-                        models.BaseEquipment.name.ilike(f'{accesory}')
+                        models.BaseEquipment.name.ilike(f'{accessory}')
                     )
                 )
             ))

@@ -3,6 +3,7 @@ import UserCollapse from "./UserCollapse";
 import SearchBarComboBox from "./SearchBarComboBox";
 import { Moon, Sun } from "lucide-react";
 import Notifications from "./Notifications";
+import SessionRefresh from "./SessionRefresh";
 //import logo from "../../assets/logo.svg";
 
 function Navigation( {theme, toggleTheme} : {theme: string, toggleTheme: () => void} ) {
@@ -32,7 +33,10 @@ function Navigation( {theme, toggleTheme} : {theme: string, toggleTheme: () => v
                             <Sun size={20} className="text-mabi-text-muted group-hover:text-mabi-text" />
                         )}
                     </button>
-                    <Notifications />
+                    <div className="flex flex-col gap-1">
+                        <Notifications />
+                        <SessionRefresh />
+                    </div>
                     <div className={`relative flex place-items-center z-10`}>
                         <UserCollapse />
                         <div className="fixed top-22 z-[-100] flex w-fit justify-center px-4 py-2 bg-mabi-border">

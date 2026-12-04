@@ -23,10 +23,11 @@ My hope is that the Archive will successfully serve a niche in the Mabinogi comm
 * Two themes, light and dark.
 * Preset titles with ways to unlock them.
 * Lightweight notification system and user feed on the dashboard.
+* Equipment querying to look for styles that specifically contain certain items of interest.
 
 ## Roadmap
 Below is the current feature roadmap for the future, in no particular order.
-* General UI Improvements.
+* General UI/UX Improvements.
 * Time-Window Trending Feeds.
 * Extended Profile UI, if requested.
 * Custom profile options.
@@ -34,7 +35,6 @@ Below is the current feature roadmap for the future, in no particular order.
 * Custom titles and colored community names.
 * Grouping outfits into shareable public collections.
 * Email-based verification and password recovery.
-* Deep Equipment Search: Direct queries for specific items.
 
 ## Support & Contact
 If you would like to provide feedback or ideas for the website, please email me or send me a message.
