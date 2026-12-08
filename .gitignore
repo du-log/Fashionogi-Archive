@@ -47,6 +47,8 @@ scripts/
 .coverage
 htmlcov/
 
+*.zip
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
