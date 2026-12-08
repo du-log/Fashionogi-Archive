@@ -18,7 +18,6 @@ function Navigation( {theme, toggleTheme} : {theme: string, toggleTheme: () => v
                     <Link to='/users'><p className={`${theme === 'light' ? 'hover:text-[#FFF]/75' : 'hover:text-mabi-orange'}`}>Users</p></Link>
                 </div>
                 <div className="middle relative flex w-full justify-center items-center">
-                    {/*<img src={logo} className="cursor-pointer" onClick={() => navigate('/')} />*/}
                     <div className="flex flex-col justify-center items-center px-6 py-2 rounded-2xl w-fit bg-[#008000] outline-1 outline-mabi-border cursor-pointer" onClick={() => navigate('/')}>
                         <h2 className="text-2xl italic font-bold text-[#FFF]">Fashionogi Archive</h2>
                         <h5 className="italic text-sm text-[#FFD700]">Discover your Erinn Style</h5>
