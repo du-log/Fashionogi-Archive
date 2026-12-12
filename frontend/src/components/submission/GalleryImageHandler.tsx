@@ -3,6 +3,7 @@ import { useDropzone } from "react-dropzone";
 import { UploadCloud, X, ArrowLeft, ArrowRight, Eye } from "lucide-react";
 import getCroppedImg from "../../utilities/CropUtility";
 import type { UploadImageItem, cropDimen } from "./SubmissionUpload";
+import { useToast } from "../../contexts/ToastContext";
 
 interface GalleryImageHandlerProps {
     images: UploadImageItem[],
@@ -21,12 +22,28 @@ const getImageDimensions = (url: string): Promise<{ width: number; height: numbe
 };
 
 export default function GalleryImageHandler( {images, setImages, disabled = false, onPreview} : GalleryImageHandlerProps) {
+    const MAX_FILE_SIZE_MB = 50;
+    const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
+    const { showToast } = useToast();
+
     const onDrop = useCallback(async (acceptedFiles: File[]) => {
         if (disabled) return;
+
         const remainingSlots = 3 - images.length;
         if (remainingSlots <= 0) return;
 
-        const filesToProcess = acceptedFiles.slice(0, remainingSlots);
+        const validFiles = acceptedFiles.filter((file) => {
+            if (file.size > MAX_FILE_SIZE_BYTES) {
+                console.warn(`${file.name} exceeds ${MAX_FILE_SIZE_MB} MB limit.`);
+                showToast(`${file.name} exceeds ${MAX_FILE_SIZE_MB} MB limit.`, 'warning');
+                return false;
+            }
+            return true;
+        })
+
+        const filesToProcess = validFiles.slice(0, remainingSlots);
+        if (filesToProcess.length === 0) return;
         const newItems: UploadImageItem[] = [];
 
         try {
@@ -63,11 +80,12 @@ export default function GalleryImageHandler( {images, setImages, disabled = fals
         } catch (err) {
             console.error("Gallery image processing failed", err);
         }
-    }, [disabled, images.length, setImages]);
+    }, [disabled, images.length, setImages, showToast, MAX_FILE_SIZE_BYTES]);
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
         onDrop,
-        accept: { "image/*": [] },
+        accept: { "image/*": ['.png', '.jpg', '.jpeg', '.webp'] },
+        maxSize: MAX_FILE_SIZE_BYTES,
         maxFiles: 3 - images.length,
         disabled: disabled || images.length >= 3
     });

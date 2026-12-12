@@ -4,6 +4,7 @@ import Cropper from "react-easy-crop";
 import { UploadCloud, X, ArrowLeftRight } from "lucide-react";
 import getCroppedImg, { calculateDefaultCrop } from "../../utilities/CropUtility";
 import type { UploadImageItem, cropDimen } from "./SubmissionUpload";
+import { useToast } from "../../contexts/ToastContext";
 
 interface CardImageHandlerProps {
     images: UploadImageItem[],
@@ -17,11 +18,27 @@ export default function CardImageHandler( {images, setImages, onPreview} : CardI
     const [zoom, setZoom] = useState(1);
     const [croppedAreaPixels, setCroppedAreaPixels] = useState<cropDimen | null>(null);
 
+    const MAX_FILE_SIZE_MB = 5;
+    const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
+    const { showToast } = useToast();
+
     const onDrop = useCallback(async (acceptedFiles: File[]) => {
+
         const remainingSlots = 2 - images.length;
         if (remainingSlots <= 0) return;
 
-        const filesToProcess = acceptedFiles.slice(0, remainingSlots);
+        const validFiles = acceptedFiles.filter((file) => {
+            if (file.size > MAX_FILE_SIZE_BYTES) {
+                console.warn(`${file.name} exceeds ${MAX_FILE_SIZE_MB} MB limit.`);
+                showToast(`${file.name} exceeds ${MAX_FILE_SIZE_MB} MB limit.`, 'warning');
+                return false;
+            }
+            return true;
+        })
+
+        const filesToProcess = validFiles.slice(0, remainingSlots);
+        if (filesToProcess.length === 0) return;
         const newItems: UploadImageItem[] = [];
 
         try {
@@ -51,11 +68,12 @@ export default function CardImageHandler( {images, setImages, onPreview} : CardI
         } catch (err) {
             console.error("Card image processing failed", err);
         }
-    }, [images.length, setImages]);
+    }, [images.length, setImages, showToast, MAX_FILE_SIZE_BYTES]);
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
         onDrop,
-        accept: { "image/*": [] },
+        accept: { "image/*": ['.png', '.jpg', '.jpeg', '.webp'] },
+        maxSize: MAX_FILE_SIZE_BYTES,
         maxFiles: 2 - images.length,
         disabled: images.length >= 2
     });
@@ -164,11 +182,11 @@ export default function CardImageHandler( {images, setImages, onPreview} : CardI
             )}
 
             {images.length === 2 && (
-                        <button type="button" onClick={swapImages} className="btn btn-sm w-fit place-self-center flex items-center gap-1.5 bg-mabi-surface-muted hover:bg-mabi-surface border border-mabi-border"
-                        title="Swap 1st and 2nd card images">
-                            <ArrowLeftRight size={16} /> Swap Order
-                        </button>
-                    )}
+                <button type="button" onClick={swapImages} className="btn btn-sm w-fit place-self-center flex items-center gap-1.5 bg-mabi-surface-muted hover:bg-mabi-surface border border-mabi-border"
+                title="Swap 1st and 2nd card images">
+                    <ArrowLeftRight size={16} /> Swap Order
+                </button>
+            )}
 
             {editingIndex !== null && images[editingIndex] && (
                 <dialog className="modal modal-open backdrop-blur-sm">

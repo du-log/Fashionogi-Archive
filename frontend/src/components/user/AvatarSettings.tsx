@@ -6,6 +6,7 @@ import getCroppedImg from "../../utilities/CropUtility";
 import type { cropDimen } from "../submission/SubmissionUpload";
 import { USERS_URL } from "../../utilities/MiscUtility";
 import { AuthContext } from "../../contexts/AuthContext";
+import { useToast } from "../../contexts/ToastContext";
 
 export default function AvatarSettings( {currentAvatarId} : {currentAvatarId?: string} ) {
     const auth = useContext(AuthContext);
@@ -22,18 +23,33 @@ export default function AvatarSettings( {currentAvatarId} : {currentAvatarId?: s
 
     const displayAvatar = previewUrl || (currentAvatarId ? currentAvatarId : null);
 
+    const { showToast } = useToast();
+
+    const MAX_FILE_SIZE_MB = 5;
+    const MAX_FILE_SIZE_BYTES = MAX_FILE_SIZE_MB * 1024 * 1024;
+
     const onDrop = useCallback((acceptedFiles: File[]) => {
         if (acceptedFiles && acceptedFiles.length > 0) {
-            const file = acceptedFiles[0];
+            const validFiles = acceptedFiles.filter((file) => {
+                if (file.size > MAX_FILE_SIZE_BYTES) {
+                    console.warn(`${file.name} exceeds ${MAX_FILE_SIZE_MB} MB limit.`);
+                    showToast(`${file.name} exceeds ${MAX_FILE_SIZE_MB} MB limit.`, 'warning');
+                    return false;
+                }
+                return true;
+            })
+
+            const file = validFiles[0];
             const reader = new FileReader();
             reader.readAsDataURL(file);
             reader.onload = () => setRawImage(reader.result as string);
         }
-    }, []);
+    }, [MAX_FILE_SIZE_BYTES, showToast]);
 
     const { getRootProps, getInputProps, isDragActive } = useDropzone({
         onDrop,
-        accept: { 'image/*': [] },
+        accept: { "image/*": ['.png', '.jpg', '.jpeg', '.webp'] },
+        maxSize: MAX_FILE_SIZE_BYTES,
         maxFiles: 1
     });
 

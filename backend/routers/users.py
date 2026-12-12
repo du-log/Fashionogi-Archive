@@ -86,7 +86,7 @@ def get_user_me(current_user: models.User = Depends(auth.get_current_user), db: 
     }
 
 @router.post('/me/avatar')
-def update_avatar(file: UploadFile = File(...), current_user: models.User = Depends(auth.get_current_user), db: Session = Depends(get_db)):
+async def update_avatar(file: UploadFile = File(...), current_user: models.User = Depends(auth.get_current_user), db: Session = Depends(get_db)):
     if not current_user:
         raise HTTPException(status_code = 401, detail = 'Unauthorized')
     
@@ -102,6 +102,13 @@ def update_avatar(file: UploadFile = File(...), current_user: models.User = Depe
             )
         except Exception:
             pass
+
+    MAX_UPLOAD_BYTES = 5 * 1024 * 1024
+    for fi in file:
+        img_size = fi.read()
+        if len(img_size) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code = 400, detail = f'{fi.filename} exceeds the 5MB size limit.')
+        await fi.seek(0)
     
     new_uuid = uuid.uuid4()
     r2_object_key = f'avatars/{new_uuid.hex}.webp'

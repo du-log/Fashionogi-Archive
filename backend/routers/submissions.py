@@ -123,7 +123,14 @@ async def upload_submission(
             part_f_rgb = part_f_rgb,
         )
         db.add(sub_eq)
-    
+
+    MAX_UPLOAD_BYTES = 10 * 1024 * 1024
+    for file in files:
+        file_size = await file.read()
+        if len(file_size) > MAX_UPLOAD_BYTES:
+            raise HTTPException(status_code = 400, detail = f'{file.filename} exceeds the 10MB size limit.')
+        await file.seek(0)
+
     for index, file in enumerate(files):
         image_uuid = uuid.uuid4()
         r2_object_key = f'submissions/{image_uuid.hex}.webp'
@@ -176,7 +183,6 @@ def get_latest_ten(db: Session = Depends(get_db)):
             'id': sub.id,
             'title': sub.title,
             'author': sub.author.username,
-            #'images': [f'/uploads/submissions/{img.image_id.hex}.webp' for img in sorted_images],
             'images': [f'{R2_PUBLIC_URL}/submissions/{img.image_id.hex}.webp' for img in sorted_images],
             'favorites': favorites_count,
             'views': sub.views
@@ -212,7 +218,6 @@ def get_top_five(db: Session = Depends(get_db)):
             'id': sub.id,
             'title': sub.title,
             'author': sub.author.username,
-            #'images': [f'/uploads/submissions/{img.image_id.hex}.webp' for img in sorted_images],
             'images': [f'{R2_PUBLIC_URL}/submissions/{img.image_id.hex}.webp' for img in sorted_images],
             'favorites': favorites_count,
             'views': sub.views
@@ -487,7 +492,6 @@ def get_submission(submission_id: int, db: Session = Depends(get_db), current_us
         'created_at': sub.created_at,
         'status': sub.status,
         'tags': [tag.name for tag in sub.tags],
-        #'images': [f'/uploads/submissions/{img.image_id.hex}.webp' for img in sorted_images],
         'images': [f'{R2_PUBLIC_URL}/submissions/{img.image_id.hex}.webp' for img in sorted_images],
         'equipment': equipment_data,
         'favorites_count': favorites_count,
