@@ -42,7 +42,7 @@ Aside from those features above, these are additional changes/implementations th
 If you would like to provide feedback or ideas for the website, please email me or send me a message.
 
 The website is currently running on free plans for the infrastructure.  
-For now, there is no concern with hosting. However, I may need to set up a donation system in the future to pay for any costs **if I can't find a job**.
+For now, there is no concern with hosting. However, I may need to set up a donation system in the future to pay for any costs.
 
 ## Legal & IP Disclaimer
 **Fashionogi Archive is an unofficial fan project. Mabinogi and all related in-game assets, character designs, and terminology are the property and copyright of Nexon. This project is not affiliated with, endorsed by, or sponsored by Nexon.**
