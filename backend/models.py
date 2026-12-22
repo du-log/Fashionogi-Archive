@@ -38,7 +38,16 @@ collection_items = Table(
     "collection_items",
     Base.metadata,
     Column("collection_id", Integer, ForeignKey("collections.id", ondelete = "CASCADE"), primary_key = True),
-    Column("submission_id", Integer, ForeignKey("submissions.id", ondelete = "CASCADE"), primary_key = True)
+    Column("submission_id", Integer, ForeignKey("submissions.id", ondelete = "CASCADE"), primary_key = True),
+    Column("added_at", DateTime(timezone = True), server_default = func.now())
+)
+
+user_collections_favorites = Table(
+    "user_collections_favorites",
+    Base.metadata,
+    Column("user_id", Integer, ForeignKey("users.id", ondelete = "CASCADE"), primary_key = True),
+    Column("collection_id", Integer, ForeignKey("collections.id", ondelete = "CASCADE"), primary_key = True),
+    Column("favorited_at", DateTime(timezone = True), server_default = func.now())
 )
 
 # User Model
@@ -100,6 +109,8 @@ class User(Base):
 
     equipped_title_id: Mapped[Optional[int]] = mapped_column(ForeignKey("titles.id", ondelete = "SET NULL"), nullable = True)
     equipped_title: Mapped[Optional["Title"]] = relationship("Title", lazy = "joined")
+
+    bookmarked_collections = relationship("Collection", secondary = user_collections_favorites, back_populates = "bookmarked_by")
 
 # User Profile Model
 class UserProfile(Base):
@@ -180,10 +191,15 @@ class Collection(Base):
 
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey("users.id", ondelete = "CASCADE"), nullable = False)
     title: Mapped[str] = mapped_column(String(100), nullable = False)
+    description: Mapped[str] = mapped_column(TEXT, nullable = False)
     created_at = mapped_column(DateTime(timezone = True), server_default = func.now(), nullable = False)
+    views: Mapped[int] = mapped_column(Integer, default = 0, nullable = False)
+    likes: Mapped[int] = mapped_column(Integer, default = 0, nullable = False)
+    is_visible: Mapped[bool] = mapped_column(Boolean, default = False, server_default = "false", nullable = False)
 
     owner = relationship("User", back_populates = "collections")
     items = relationship("Submission", secondary = collection_items, back_populates = "in_collections")
+    bookmarked_by = relationship("User", secondary = user_collections_favorites, back_populates = "bookmarked_collections")
 
 # Submission Image Model
 class SubmissionImage(Base):
